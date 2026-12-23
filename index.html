@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSCA Prep Hub — China Scholastic Competency Assessment</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="physics_25_04_2026.js"></script>
+  <!-- Google Fonts: Inter & Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#0a1220',
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+            },
+            emerald: {
+              500: '#10b981',
+              600: '#059669',
+            },
+            coral: {
+              500: '#f43f5e',
+              600: '#e11d48',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+    }
+    .transition-smooth {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    /* Custom scrollbar for palettes and drawers */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <!-- TOP NAVIGATION / HEADER -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-navy-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <button onclick="navigate('dashboard')" class="flex items-center gap-2.5 text-left group shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-navy-900 dark:bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm group-hover:scale-105 transition-smooth">
+            CS
+          </div>
+          <div class="leading-tight">
+            <div class="font-bold text-slate-900 dark:text-white tracking-tight text-base">CSCA Prep Hub</div>
+            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block">2026–2027 Assessment Suite</div>
+          </div>
+        </button>
+
+        <!-- Nav Links (Desktop) -->
+        <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-navy-800 p-1 rounded-xl">
+          <button data-nav="dashboard" onclick="navigate('dashboard')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-smooth">Dashboard</button>
+          <button data-nav="practice" onclick="navigate('practice')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-smooth">Practice Hub</button>
+          <button data-nav="mock" onclick="navigate('mock')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-smooth">Timed Mock</button>
+          <button onclick="openRealExams()" id="nav-real-exams" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Real Exams</button>
+          <button data-nav="results" onclick="navigate('results')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-smooth">Results / Progress</button>
+        </nav>
+
+        <!-- Controls: Guide, Language Toggle, Theme Toggle -->
+        <div class="flex items-center gap-2">
+          <button onclick="toggleGuideModal(true)" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300 dark:hover:bg-indigo-500/25 border border-indigo-200/70 dark:border-indigo-500/30 transition-smooth">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            Formula Guide
+          </button>
+
+          <!-- Bilingual EN / 中文 Toggle -->
+          <div class="inline-flex items-center rounded-lg p-0.5 bg-slate-100 dark:bg-navy-800 border border-slate-200 dark:border-slate-700" title="Toggle EN/中文 for Math, Physics, and Chemistry">
+            <button id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md text-xs font-bold transition-smooth">EN</button>
+            <button id="lang-zh" onclick="setLanguage('zh')" class="px-2.5 py-1 rounded-md text-xs font-bold transition-smooth">中文</button>
+          </div>
+
+          <!-- Dark/Light Toggle -->
+          <button onclick="toggleTheme()" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-smooth" aria-label="Toggle theme">
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Row -->
+      <div class="flex md:hidden items-center gap-1 pb-2.5 overflow-x-auto">
+        <button data-nav="dashboard" onclick="navigate('dashboard')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-smooth">Dashboard</button>
+        <button data-nav="practice" onclick="navigate('practice')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-smooth">Practice Hub</button>
+        <button data-nav="mock" onclick="navigate('mock')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-smooth">Timed Mock</button>
+        <button data-nav="results" onclick="navigate('results')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-smooth">Results</button>
+        <button onclick="toggleGuideModal(true)" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">Formulas</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Dynamic Views Rendered Here -->
+    <div id="app-view" class="animate-fade-in"></div>
+    <!-- REAL EXAMS VIEW -->
+<section id="real-exams-view" class="hidden max-w-4xl mx-auto px-4 py-8">
+  <!-- List of available real exams -->
+  <div id="real-exams-list-panel">
+    <h2 class="text-2xl font-bold mb-2">Real CSCA Exams</h2>
+    <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">
+      Official past papers with instant checking and step-by-step explanations.
+    </p>
+    <div id="real-exams-cards" class="grid gap-4 sm:grid-cols-2"></div>
+  </div>
+
+  <!-- Active real exam runner -->
+  <div id="real-exam-runner" class="hidden">
+    <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-200 dark:border-slate-700">
+      <div>
+        <button onclick="backToRealExamsList()" class="text-xs text-slate-500 hover:underline mb-1">← Back to Real Exams</button>
+        <h3 id="re-title" class="text-xl font-bold"></h3>
+      </div>
+      <div class="text-right">
+        <span id="re-score" class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">Score: 0 / 0</span>
+        <p id="re-progress" class="text-xs text-slate-500">0 answered</p>
+      </div>
+    </div>
+
+    <div id="re-questions-container" class="space-y-6"></div>
+  </div>
+</section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div><strong>CSCA Prep Hub</strong> · Official 2026–2027 China Scholastic Competency Assessment Practice</div>
+      <div>Progress is saved locally in your browser via <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-navy-800 font-mono text-[11px]">localStorage</code></div>
+    </div>
+  </footer>
+
+  <!-- QUICK FORMULA & EXAM GUIDE MODAL -->
+  <div id="guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden animate-fade-in">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">Quick Formula & CSCA Exam Guide</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Official 2026–2027 specifications and high-yield reference formulas</p>
+        </div>
+        <button onclick="toggleGuideModal(false)" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-navy-800 transition-smooth" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <!-- Guide Tabs -->
+      <div class="flex items-center gap-1 px-6 pt-3 border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
+        <button onclick="setGuideTab('format')" data-gtab="format" class="guide-tab px-3 py-2 text-xs font-semibold border-b-2 transition-smooth">Exam Format</button>
+        <button onclick="setGuideTab('math')" data-gtab="math" class="guide-tab px-3 py-2 text-xs font-semibold border-b-2 transition-smooth">Mathematics</button>
+        <button onclick="setGuideTab('physics')" data-gtab="physics" class="guide-tab px-3 py-2 text-xs font-semibold border-b-2 transition-smooth">Physics</button>
+        <button onclick="setGuideTab('chemistry')" data-gtab="chemistry" class="guide-tab px-3 py-2 text-xs font-semibold border-b-2 transition-smooth">Chemistry</button>
+      </div>
+      <div id="guide-content" class="p-6 overflow-y-auto text-sm space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION / TOAST MESSAGE BOX (No alert/confirm) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navy-900 dark:bg-white text-white dark:text-navy-900 px-4 py-3 rounded-xl shadow-xl border border-slate-700 dark:border-slate-200 text-sm font-medium flex items-center gap-2.5 animate-fade-in">
+    <span id="toast-text"></span>
+  </div>
+
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl max-w-md w-full p-6 animate-fade-in">
+      <h3 id="confirm-title" class="text-lg font-bold text-slate-900 dark:text-white mb-2">Confirm Action</h3>
+      <p id="confirm-message" class="text-sm text-slate-600 dark:text-slate-300 mb-6"></p>
+      <div class="flex items-center justify-end gap-3">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-navy-700 transition-smooth">Cancel</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-navy-900 dark:bg-indigo-600 text-white hover:opacity-90 transition-smooth">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. SUBJECT DEFINITIONS (Official CSCA 2026-2027 Specs)
+    // =========================================================
+    const SUBJECTS = [
+      {
+        id: 'math',
+        name: 'Mathematics',
+        nameZh: '数学',
+        short: 'Math',
+        mcqs: 48,
+        minutes: 60,
+        secPerQ: 75,
+        bilingual: true,
+        color: 'indigo',
+        badgeClass: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 border-indigo-200/70 dark:border-indigo-500/30',
+        accentBg: 'bg-indigo-600',
+        topics: ['Functions', 'Calculus', 'Vectors', 'Algebra', 'Probability']
+      },
+      {
+        id: 'physics',
+        name: 'Physics',
+        nameZh: '物理',
+        short: 'Physics',
+        mcqs: 48,
+        minutes: 60,
+        secPerQ: 75,
+        bilingual: true,
+        color: 'sky',
+        badgeClass: 'bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300 border-sky-200/70 dark:border-sky-500/30',
+        accentBg: 'bg-sky-600',
+        topics: ['Mechanics', 'E&M', 'Optics', 'Thermodynamics']
+      },
+      {
+        id: 'chemistry',
+        name: 'Chemistry',
+        nameZh: '化学',
+        short: 'Chemistry',
+        mcqs: 48,
+        minutes: 60,
+        secPerQ: 75,
+        bilingual: true,
+        color: 'emerald',
+        badgeClass: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border-emerald-200/70 dark:border-emerald-500/30',
+        accentBg: 'bg-emerald-600',
+        topics: ['Stoichiometry', 'Equilibrium', 'Organic', 'Atomic Structure']
+      },
+      {
+        id: 'stem_zh',
+        name: 'Professional Chinese: STEM',
+        nameZh: '专业汉语：理工',
+        short: 'STEM Chinese',
+        mcqs: 80,
+        minutes: 90,
+        secPerQ: 67.5,
+        bilingual: false,
+        color: 'amber',
+        badgeClass: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300 border-amber-200/70 dark:border-amber-500/30',
+        accentBg: 'bg-amber-600',
+        topics: ['科技词汇', '字符与术语辨识', '科普阅读理解']
+      },
+      {
+        id: 'hum_zh',
+        name: 'Professional Chinese: Humanities',
+        nameZh: '专业汉语：文史',
+        short: 'Humanities Chinese',
+        mcqs: 80,
+        minutes: 90,
+        secPerQ: 67.5,
+        bilingual: false,
+        color: 'rose',
+        badgeClass: 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300 border-rose-200/70 dark:border-rose-500/30',
+        accentBg: 'bg-rose-600',
+        topics: ['汉字与成语', '社科语境', '文史阅读理解']
+      }
+    ];
+
+    // =========================================================
+    // 2. RICH QUESTION BANK (Bilingual for Math/Phys/Chem)
+    // =========================================================
+    const QUESTION_BANK = {
+      math: [
+        {
+          id: 'm1', topic: 'Functions',
+          q: { en: 'If f(x) = 2x + 3 and g(x) = x² − 1, what is the value of f(g(2))?', zh: '若函数 f(x) = 2x + 3 且 g(x) = x² − 1，则 f(g(2)) 的值是多少？' },
+          options: {
+            en: ['7', '9', '11', '15'],
+            zh: ['7', '9', '11', '15']
+          },
+          answer: 1,
+          exp: {
+            en: 'Step 1: Compute g(2) = 2² − 1 = 4 − 1 = 3. Step 2: Substitute into f: f(3) = 2(3) + 3 = 9.',
+            zh: '第一步：计算 g(2) = 2² − 1 = 4 − 1 = 3。第二步：代入 f(x)：f(3) = 2(3) + 3 = 9。'
+          }
+        },
+        {
+          id: 'm2', topic: 'Calculus',
+          q: { en: 'Find the derivative of h(x) = 3x³ − 4x² + 5x − 7 at x = 1.', zh: '求函数 h(x) = 3x³ − 4x² + 5x − 7 在 x = 1 处的导数值。' },
+          options: {
+            en: ['4', '6', '8', '12'],
+            zh: ['4', '6', '8', '12']
+          },
+          answer: 1,
+          exp: {
+            en: 'Step 1: Differentiate term-by-term: h′(x) = 9x² − 8x + 5. Step 2: Evaluate at x = 1: h′(1) = 9(1) − 8(1) + 5 = 6.',
+            zh: '第一步：逐项求导得 h′(x) = 9x² − 8x + 5。第二步：代入 x = 1 得 h′(1) = 9 − 8 + 5 = 6。'
+          }
+        },
+        {
+          id: 'm3', topic: 'Vectors',
+          q: { en: 'Given vectors a = (3, −4) and b = (2, 1), what is their dot product a · b?', zh: '已知向量 a = (3, −4)，b = (2, 1)，则数量积 a · b 等于多少？' },
+          options: {
+            en: ['2', '6', '10', '−2'],
+            zh: ['2', '6', '10', '−2']
+          },
+          answer: 0,
+          exp: {
+            en: 'Step 1: Use the dot product formula a · b = a₁b₁ + a₂b₂. Step 2: (3)(2) + (−4)(1) = 6 − 4 = 2.',
+            zh: '第一步：利用数量积公式 a · b = a₁b₁ + a₂b₂。第二步：3×2 + (−4)×1 = 6 − 4 = 2。'
+          }
+        },
+        {
+          id: 'm4', topic: 'Algebra',
+          q: { en: 'Solve for x: log₂(x − 1) = 3.', zh: '求解方程：log₂(x − 1) = 3。' },
+          options: {
+            en: ['7', '8', '9', '10'],
+            zh: ['7', '8', '9', '10']
+          },
+          answer: 2,
+          exp: {
+            en: 'Step 1: Convert from logarithmic to exponential form: x − 1 = 2³ = 8. Step 2: Add 1 to both sides: x = 9.',
+            zh: '第一步：化为指数形式：x − 1 = 2³ = 8。第二步：两边同时加 1 得 x = 9。'
+          }
+        },
+        {
+          id: 'm5', topic: 'Calculus',
+          q: { en: 'What is the definite integral ∫₀² (3x² + 1) dx?', zh: '定积分 ∫₀² (3x² + 1) dx 的值是多少？' },
+          options: {
+            en: ['6', '8', '10', '12'],
+            zh: ['6', '8', '10', '12']
+          },
+          answer: 2,
+          exp: {
+            en: 'Step 1: Antiderivative is x³ + x. Step 2: Evaluate from 0 to 2: (2³ + 2) − (0 + 0) = 8 + 2 = 10.',
+            zh: '第一步：原函数为 x³ + x。第二步：代入上下限：(2³ + 2) − 0 = 10。'
+          }
+        },
+        {
+          id: 'm6', topic: 'Probability',
+          q: { en: 'Two fair six-sided dice are rolled. What is the probability that the sum is 7?', zh: '同时掷两枚均匀的六面骰子，点数之和为 7 的概率是多少？' },
+          options: {
+            en: ['1/12', '1/6', '1/9', '5/36'],
+            zh: ['1/12', '1/6', '1/9', '5/36']
+          },
+          answer: 1,
+          exp: {
+            en: 'There are 36 total outcomes. Pairs summing to 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) — 6 outcomes. P = 6/36 = 1/6.',
+            zh: '总共有 36 种等可能结果，和为 7 的组合有 6 种：(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)。概率 P = 6/36 = 1/6。'
+          }
+        }
+      ],
+      physics: [
+        {
+          id: 'p1', topic: 'Mechanics',
+          q: { en: 'A 2 kg object accelerates from rest under a constant net force of 10 N. What is its velocity after 4 s?', zh: '一个质量为 2 kg 的物体在 10 N 的恒定合外力作用下由静止开始加速，4 s 后的速度是多少？' },
+          options: {
+            en: ['10 m/s', '15 m/s', '20 m/s', '40 m/s'],
+            zh: ['10 m/s', '15 m/s', '20 m/s', '40 m/s']
+          },
+          answer: 2,
+          exp: {
+            en: 'Step 1: a = F/m = 10 / 2 = 5 m/s². Step 2: v = v₀ + at = 0 + (5)(4) = 20 m/s.',
+            zh: '第一步：加速度 a = F/m = 10/2 = 5 m/s²。第二步：速度 v = at = 5 × 4 = 20 m/s。'
+          }
+        },
+        {
+          id: 'p2', topic: 'E&M',
+          q: { en: 'Two resistors of 6 Ω and 3 Ω are connected in parallel. What is their equivalent resistance?', zh: '阻值分别为 6 Ω 和 3 Ω 的两个电阻并联，其等效电阻是多少？' },
+          options: {
+            en: ['2 Ω', '4.5 Ω', '9 Ω', '1.5 Ω'],
+            zh: ['2 Ω', '4.5 Ω', '9 Ω', '1.5 Ω']
+          },
+          answer: 0,
+          exp: {
+            en: 'Step 1: 1/R_eq = 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2. Step 2: R_eq = 2 Ω.',
+            zh: '第一步：1/R = 1/6 + 1/3 = 3/6 = 1/2。第二步：R = 2 Ω。'
+          }
+        },
+        {
+          id: 'p3', topic: 'Optics',
+          q: { en: 'Light travels from air (n ≈ 1.0) into glass (n = 1.5) at an angle of incidence of 30°. What is sin(θ₂)?', zh: '光从空气（n ≈ 1.0）以 30° 入射角射入玻璃（n = 1.5），折射角的正弦值 sin(θ₂) 是多少？' },
+          options: {
+            en: ['1/3', '1/2', '2/3', '3/4'],
+            zh: ['1/3', '1/2', '2/3', '3/4']
+          },
+          answer: 0,
+          exp: {
+            en: 'By Snell’s Law: n₁ sin(θ₁) = n₂ sin(θ₂). Thus 1.0 × sin(30°) = 1.5 × sin(θ₂) → 0.5 = 1.5 sin(θ₂) → sin(θ₂) = 1/3.',
+            zh: '由斯涅尔定律：n₁sinθ₁ = n₂sinθ₂。即 1.0 × 0.5 = 1.5 × sinθ₂，解得 sinθ₂ = 1/3。'
+          }
+        },
+        {
+          id: 'p4', topic: 'Mechanics',
+          q: { en: 'An object is dropped freely from a height of 20 m (use g = 10 m/s²). How long does it take to hit the ground?', zh: '一物体从 20 m 高处自由下落（取 g = 10 m/s²），落地所需时间是多少？' },
+          options: {
+            en: ['1.5 s', '2.0 s', '2.5 s', '4.0 s'],
+            zh: ['1.5 s', '2.0 s', '2.5 s', '4.0 s']
+          },
+          answer: 1,
+          exp: {
+            en: 'Step 1: h = ½gt² → 20 = ½(10)t² = 5t². Step 2: t² = 4 → t = 2.0 s.',
+            zh: '第一步：h = ½gt² ⇒ 20 = 5t²。第二步：t² = 4 ⇒ t = 2.0 s。'
+          }
+        },
+        {
+          id: 'p5', topic: 'E&M',
+          q: { en: 'A charge of 2 C moves through a potential difference of 12 V. How much work is done by the electric field?', zh: '电荷量为 2 C 的电荷通过电势差为 12 V 的电场，电场力做了多少功？' },
+          options: {
+            en: ['6 J', '12 J', '24 J', '48 J'],
+            zh: ['6 J', '12 J', '24 J', '48 J']
+          },
+          answer: 2,
+          exp: {
+            en: 'Work done W = qV = 2 C × 12 V = 24 J.',
+            zh: '电场力做功 W = qV = 2 C × 12 V = 24 J。'
+          }
+        },
+        {
+          id: 'p6', topic: 'Thermodynamics',
+          q: { en: 'For an ideal gas at constant temperature, if the volume is halved, what happens to the pressure?', zh: '一定质量的理想气体在等温条件下，若体积减半，其压强如何变化？' },
+          options: {
+            en: ['Halved', 'Unchanged', 'Doubled', 'Quadrupled'],
+            zh: ['减半', '不变', '变为原来的2倍', '变为原来的4倍']
+          },
+          answer: 2,
+          exp: {
+            en: 'By Boyle’s Law (PV = constant at constant T), halving V requires P to double.',
+            zh: '根据玻意耳定律（等温时 PV = 恒量），体积 V 减半，压强 P 必须变为原来的 2 倍。'
+          }
+        }
+      ],
+      chemistry: [
+        {
+          id: 'c1', topic: 'Stoichiometry',
+          q: { en: 'How many moles of H₂O are produced when 2 moles of H₂ react completely with excess O₂? (2H₂ + O₂ → 2H₂O)', zh: '2 mol H₂ 与足量 O₂ 完全反应（2H₂ + O₂ → 2H₂O），生成多少 mol H₂O？' },
+          options: {
+            en: ['1 mol', '2 mol', '3 mol', '4 mol'],
+            zh: ['1 mol', '2 mol', '3 mol', '4 mol']
+          },
+          answer: 1,
+          exp: {
+            en: 'From the balanced equation, the mole ratio H₂ : H₂O is 2 : 2 = 1 : 1. Therefore, 2 mol H₂ produces 2 mol H₂O.',
+            zh: '由配平方程式可知 H₂ 与 H₂O 的物质的量之比为 1:1，故 2 mol H₂ 生成 2 mol H₂O。'
+          }
+        },
+        {
+          id: 'c2', topic: 'Equilibrium',
+          q: { en: 'For the exothermic reaction N₂(g) + 3H₂(g) ⇌ 2NH₃(g), what happens to the equilibrium if pressure is increased?', zh: '对于放热反应 N₂(g) + 3H₂(g) ⇌ 2NH₃(g)，增大压强时平衡将如何移动？' },
+          options: {
+            en: ['Shifts right (toward NH₃)', 'Shifts left (toward reactants)', 'No change', 'Reaction stops'],
+            zh: ['向右移动（生成更多 NH₃）', '向左移动（生成更多反应物）', '不移动', '反应停止']
+          },
+          answer: 0,
+          exp: {
+            en: 'By Le Chatelier’s Principle, increasing pressure shifts equilibrium toward the side with fewer moles of gas: 4 mol → 2 mol (right).',
+            zh: '根据勒夏特列原理，增大压强平衡向气体分子数减少的方向移动（4 mol → 2 mol），即向右移动。'
+          }
+        },
+        {
+          id: 'c3', topic: 'Organic',
+          q: { en: 'Which functional group characterizes a carboxylic acid?', zh: '羧酸（Carboxylic acid）的特征官能团是什么？' },
+          options: {
+            en: ['-OH', '-CHO', '-COOH', '-NH₂'],
+            zh: ['-OH', '-CHO', '-COOH', '-NH₂']
+          },
+          answer: 2,
+          exp: {
+            en: 'Carboxylic acids contain the carboxyl group (-COOH). -OH is hydroxyl (alcohol), -CHO is aldehyde, and -NH₂ is amino.',
+            zh: '羧酸的特征官能团是羧基（-COOH）。-OH 为羟基，-CHO 为醛基，-NH₂ 为氨基。'
+          }
+        },
+        {
+          id: 'c4', topic: 'Atomic Structure',
+          q: { en: 'What is the ground-state electron configuration of a neutral carbon atom (Z = 6)?', zh: '基态碳原子（核电荷数 Z = 6）的电子排布式是？' },
+          options: {
+            en: ['1s² 2s² 2p²', '1s² 2s² 2p⁴', '1s² 2s¹ 2p³', '1s² 2p⁴'],
+            zh: ['1s² 2s² 2p²', '1s² 2s² 2p⁴', '1s² 2s¹ 2p³', '1s² 2p⁴']
+          },
+          answer: 0,
+          exp: {
+            en: 'Filling orbitals in order of increasing energy (Aufbau principle): 2 electrons in 1s, 2 in 2s, and 2 in 2p → 1s² 2s² 2p².',
+            zh: '按构造原理依次填入：1s 填 2 个，2s 填 2 个，2p 填 2 个，即 1s² 2s² 2p²。'
+          }
+        },
+        {
+          id: 'c5', topic: 'Stoichiometry',
+          q: { en: 'What is the molar mass of NaOH? (Na = 23, O = 16, H = 1 g/mol)', zh: '氢氧化钠（NaOH）的摩尔质量是多少？（Na=23, O=16, H=1 g/mol）' },
+          options: {
+            en: ['39 g/mol', '40 g/mol', '42 g/mol', '56 g/mol'],
+            zh: ['39 g/mol', '40 g/mol', '42 g/mol', '56 g/mol']
+          },
+          answer: 1,
+          exp: {
+            en: 'M(NaOH) = 23 + 16 + 1 = 40 g/mol.',
+            zh: 'M(NaOH) = 23 + 16 + 1 = 40 g/mol。'
+          }
+        },
+        {
+          id: 'c6', topic: 'Equilibrium',
+          q: { en: 'What is the pH of a 0.001 M HCl (strong acid) aqueous solution at 25 °C?', zh: '25 °C 时，0.001 mol/L 盐酸（强酸）水溶液的 pH 值是多少？' },
+          options: {
+            en: ['1', '2', '3', '4'],
+            zh: ['1', '2', '3', '4']
+          },
+          answer: 2,
+          exp: {
+            en: 'HCl dissociates completely: [H⁺] = 10⁻³ M. Therefore, pH = −log₁₀(10⁻³) = 3.',
+            zh: 'HCl 完全电离，[H⁺] = 10⁻³ mol/L，故 pH = −lg(10⁻³) = 3。'
+          }
+        }
+      ],
+      stem_zh: [
+        {
+          id: 'sz1', topic: '科技词汇',
+          q: { zh: '在物理学中，“动量守恒定律”中的“守恒”最接近下列哪个词的意思？' },
+          options: { zh: ['不断增加', '保持不变', '逐渐减少', '相互抵消'] },
+          answer: 1,
+          exp: { zh: '“守恒”（conservation）在科学语境中指某一物理量的总和在孤立系统内保持不变。' }
+        },
+        {
+          id: 'sz2', topic: '字符与术语辨识',
+          q: { zh: '下列哪一组术语全部属于“化学反应速率与平衡”范畴？' },
+          options: { zh: ['催化剂、活化能、平衡常数', '折射率、焦距、全反射', '导数、极限、积分', '电阻、电容、电感'] },
+          answer: 0,
+          exp: { zh: '催化剂、活化能、平衡常数均属于化学反应动力学与平衡领域。其余三项分别为光学、微积分和电学。' }
+        },
+        {
+          id: 'sz3', topic: '科普阅读理解',
+          q: { zh: '阅读：“石墨烯由单层碳原子以六边形蜂窝晶格排列而成，具有极高的导电性和机械强度。”据此，石墨烯的显著特点不包括哪项？' },
+          options: { zh: ['单层原子结构', '导电性极强', '机械强度高', '容易溶于水'] },
+          answer: 3,
+          exp: { zh: '文中仅提及单层碳原子结构、极高导电性和机械强度，未提及“容易溶于水”。' }
+        },
+        {
+          id: 'sz4', topic: '科技词汇',
+          q: { zh: '“该算法的复杂度为 O(n log n)，在处理大规模数据时优于 O(n²) 的算法。”句中“优于”的意思是：' },
+          options: { zh: ['比……更差', '与……相同', '比……更好', '依赖于……'] },
+          answer: 2,
+          exp: { zh: '“优于”意为“比……更优秀、更好”。' }
+        },
+        {
+          id: 'sz5', topic: '字符与术语辨识',
+          q: { zh: '在实验室安全规范中，表示“易燃物”的警告标签对应的中文术语是：' },
+          options: { zh: ['腐蚀性', '易燃性', '放射性', '毒性'] },
+          answer: 1,
+          exp: { zh: '“易燃”即 easily flammable，对应实验室中常见的火焰警告标识。' }
+        }
+      ],
+      hum_zh: [
+        {
+          id: 'hz1', topic: '汉字与成语',
+          q: { zh: '下列成语中，用来形容“做事有始有终、坚持不懈”的是：' },
+          options: { zh: ['半途而废', '持之以恒', '画蛇添足', '掩耳盗铃'] },
+          answer: 1,
+          exp: { zh: '“持之以恒”指长久地坚持下去；“半途而废”恰恰相反。' }
+        },
+        {
+          id: 'hz2', topic: '社科语境',
+          q: { zh: '“文化遗产保护不仅关乎历史的传承，也是维系民族认同感的重要纽带。”句中“纽带”在语境中比喻：' },
+          options: { zh: ['物理绳索', '起联系作用的事物', '历史遗迹', '经济利益'] },
+          answer: 1,
+          exp: { zh: '“纽带”在社科论述中常比喻能够将人与人、历史与现代联系在一起的重要桥梁或媒介。' }
+        },
+        {
+          id: 'hz3', topic: '文史阅读理解',
+          q: { zh: '阅读：“丝绸之路不仅是一条商贸通道，更是东西方文化交流、科技互鉴的走廊。”这句话强调的核心观点是：' },
+          options: { zh: ['丝绸之路仅用于丝绸贸易', '丝绸之路促进了跨文明的交流与互鉴', '古代只有东方有科技', '商贸比文化更重要'] },
+          answer: 1,
+          exp: { zh: '“不仅……更是……”递进句式强调了后半部分：东西方文化交流与科技互鉴。' }
+        },
+        {
+          id: 'hz4', topic: '汉字与成语',
+          q: { zh: '下列句子中，“之”字用法表示“的”的是：' },
+          options: { zh: ['学而时习之', '久而久之', '赤子之心', '置之不理'] },
+          answer: 2,
+          exp: { zh: '“赤子之心”中的“之”为结构助词，相当于现代汉语的“的”；其余选项多作代词或音节助词。' }
+        },
+        {
+          id: 'hz5', topic: '社科语境',
+          q: { zh: '在学术写作中，为了客观引述前人观点，下列哪个衔接词最恰当？' },
+          options: { zh: ['我猜想', '据相关研究表明', '顺便说一下', '毫无疑问你们都错了'] },
+          answer: 1,
+          exp: { zh: '“据相关研究表明”是规范、客观、严谨的学术引用表达。' }
+        }
+      ]
+    };
+    
+
+    // =========================================================
+    // 3. APP STATE & LOCALSTORAGE
+    // =========================================================
+    const STORAGE_KEY = 'csca_prep_hub_v1';
+    let state = {
+      view: 'dashboard', // 'dashboard' | 'practice' | 'mock' | 'results' | 'quiz' | 'summary'
+      lang: 'en',        // 'en' | 'zh'
+      theme: 'light',
+      guideTab: 'format',
+      // Active quiz session
+      quiz: null,
+      // Persisted history
+      history: []
+    };
+
+    let timerInterval = null;
+    let toastTimeout = null;
+    let confirmCallback = null;
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        if (saved.history) state.history = saved.history;
+        if (saved.lang) state.lang = saved.lang;
+        if (saved.theme) state.theme = saved.theme;
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+      applyTheme();
+      updateLangButtons();
+    }
+
+    function saveHistory() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          history: state.history,
+          lang: state.lang,
+          theme: state.theme
+        }));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      if (state.theme === 'dark') {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveHistory();
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      updateLangButtons();
+      saveHistory();
+      // Re-render current view so EN/中文 updates live
+      render();
+      showToast(lang === 'zh' ? '已切换至中文（数理化双语生效）' : 'Switched to English (Math/Physics/Chem)');
+    }
+
+    function updateLangButtons() {
+      const enBtn = document.getElementById('lang-en');
+      const zhBtn = document.getElementById('lang-zh');
+      if (!enBtn || !zhBtn) return;
+      const active = 'bg-navy-900 text-white dark:bg-indigo-600 dark:text-white shadow-sm';
+      const inactive = 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+      enBtn.className = `px-2.5 py-1 rounded-md text-xs font-bold transition-smooth ${state.lang === 'en' ? active : inactive}`;
+      zhBtn.className = `px-2.5 py-1 rounded-md text-xs font-bold transition-smooth ${state.lang === 'zh' ? active : inactive}`;
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-text');
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      confirmCallback = onConfirm;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('confirm-ok-btn').onclick = () => {
+        closeConfirmModal();
+        if (onConfirm) onConfirm();
+      };
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================
+    // 4. NAVIGATION & TIMER HELPERS
+    // =========================================================
+    function navigate(view) {
+      if (state.view === 'quiz' && state.quiz && !state.quiz.submitted && view !== 'quiz') {
+        openConfirmModal(
+          'Leave active session?',
+          'Your current quiz progress will be discarded if you leave now.',
+          () => {
+            stopTimer();
+            state.quiz = null;
+            state.view = view;
+            render();
+          }
+        );
+        return;
+      }
+      stopTimer();
+      state.view = view;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavHighlights() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isTarget = btn.dataset.nav === state.view || (state.view === 'quiz' && btn.dataset.nav === (state.quiz?.mode === 'mock' ? 'mock' : 'practice')) || (state.view === 'summary' && btn.dataset.nav === 'results');
+        if (isTarget) {
+          btn.className = 'nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white dark:bg-navy-900 text-navy-900 dark:text-white shadow-sm transition-smooth';
+        } else {
+          btn.className = 'nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-smooth';
+        }
+      });
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function getSubject(id) {
+      return SUBJECTS.find(s => s.id === id);
+    }
+
+    // Helper for bilingual text resolution
+    function getText(obj, subjectBilingual) {
+      if (!obj) return '';
+      if (!subjectBilingual) return obj.zh || obj.en || '';
+      return obj[state.lang] || obj.en || obj.zh || '';
+    }
+
+    // =========================================================
+    // 5. START QUIZ SESSION (Study Mode or Timed Mock Mode)
+    // =========================================================
+    function startQuiz(subjectId, mode) {
+      const subject = getSubject(subjectId);
+      const questions = [...QUESTION_BANK[subjectId]];
+      // Timed mock scaled to real CSCA pace (75s/Q for Math/Phys/Chem, 67.5s/Q for Chinese)
+      const totalSeconds = Math.round(questions.length * subject.secPerQ);
+
+      state.quiz = {
+        subjectId,
+        mode, // 'study' | 'mock'
+        questions,
+        currentIndex: 0,
+        answers: {},   // { qIndex: optionIndex }
+        flagged: {},   // { qIndex: true }
+        startedAt: Date.now(),
+        remainingSeconds: mode === 'mock' ? totalSeconds : 0,
+        totalSeconds,
+        submitted: false
+      };
+
+      state.view = 'quiz';
+      if (mode === 'mock') {
+        stopTimer();
+        timerInterval = setInterval(() => {
+          if (!state.quiz || state.quiz.submitted) { stopTimer(); return; }
+          state.quiz.remainingSeconds--;
+          const el = document.getElementById('quiz-timer');
+          if (el) {
+            el.textContent = formatTime(state.quiz.remainingSeconds);
+            if (state.quiz.remainingSeconds <= 30) {
+              el.classList.add('text-coral-600', 'dark:text-coral-500');
+            }
+          }
+          if (state.quiz.remainingSeconds <= 0) {
+            stopTimer();
+            showToast('Time is up! Submitting your mock exam.');
+            finishQuiz();
+          }
+        }, 1000);
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectOption(optIndex) {
+      const qz = state.quiz;
+      if (!qz || qz.submitted) return;
+      // In study mode, lock answer once chosen for instant feedback
+      if (qz.mode === 'study' && qz.answers[qz.currentIndex] !== undefined) return;
+      qz.answers[qz.currentIndex] = optIndex;
+      render();
+    }
+
+    function toggleFlag() {
+      const qz = state.quiz;
+      if (!qz) return;
+      const i = qz.currentIndex;
+      if (qz.flagged[i]) delete qz.flagged[i];
+      else qz.flagged[i] = true;
+      render();
+    }
+
+    function jumpToQuestion(idx) {
+      if (!state.quiz) return;
+      state.quiz.currentIndex = idx;
+      render();
+    }
+
+    function finishQuiz() {
+      const qz = state.quiz;
+      if (!qz) return;
+      stopTimer();
+      qz.submitted = true;
+      const subject = getSubject(qz.subjectId);
+      const timeSpentSec = Math.max(1, Math.round((Date.now() - qz.startedAt) / 1000));
+
+      let correct = 0;
+      const topicStats = {};
+      const details = qz.questions.map((q, idx) => {
+        const chosen = qz.answers[idx];
+        const isCorrect = chosen === q.answer;
+        if (isCorrect) correct++;
+        if (!topicStats[q.topic]) topicStats[q.topic] = { total: 0, correct: 0 };
+        topicStats[q.topic].total++;
+        if (isCorrect) topicStats[q.topic].correct++;
+        return {
+          id: q.id,
+          topic: q.topic,
+          q: q.q,
+          options: q.options,
+          answer: q.answer,
+          chosen,
+          isCorrect,
+          exp: q.exp
+        };
+      });
+
+      const total = qz.questions.length;
+      const accuracy = Math.round((correct / total) * 100);
+      const scoreOutOf100 = Math.round((correct / total) * 100);
+
+      const record = {
+        id: 'sess_' + Date.now(),
+        subjectId: qz.subjectId,
+        subjectName: subject.name,
+        mode: qz.mode,
+        score: scoreOutOf100,
+        correct,
+        total,
+        accuracy,
+        timeSpentSec,
+        topicStats,
+        details,
+        date: new Date().toISOString()
+      };
+
+      state.history.unshift(record);
+      if (state.history.length > 30) state.history.pop();
+      saveHistory();
+      state.lastResult = record;
+      state.view = 'summary';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================
+    // 6. VIEW RENDERERS
+    // =========================================================
+    function render() {
+      document.getElementById("real-exams-view")?.classList.add("hidden");
+      document.getElementById("app-view")?.classList.remove("hidden");
+      updateNavHighlights();
+      const root = document.getElementById('app-view');
+      switch (state.view) {
+        case 'dashboard': root.innerHTML = renderDashboard(); break;
+        case 'practice': root.innerHTML = renderModeHub('study'); break;
+        case 'mock': root.innerHTML = renderModeHub('mock'); break;
+        case 'results': root.innerHTML = renderResultsHistory(); break;
+        case 'quiz': root.innerHTML = renderQuizView(); break;
+        case 'summary': root.innerHTML = renderSummaryView(state.lastResult); break;
+        default: root.innerHTML = renderDashboard();
+      }
+    }
+
+    function computeOverallStats() {
+      const sessions = state.history.length;
+      if (!sessions) return { sessions: 0, avgScore: 0, totalQ: 0, avgAcc: 0 };
+      const totalQ = state.history.reduce((a, b) => a + b.total, 0);
+      const totalCorrect = state.history.reduce((a, b) => a + b.correct, 0);
+      const avgScore = Math.round(state.history.reduce((a, b) => a + b.score, 0) / sessions);
+      const avgAcc = totalQ ? Math.round((totalCorrect / totalQ) * 100) : 0;
+      return { sessions, avgScore, totalQ, avgAcc };
+    }
+
+    function renderDashboard() {
+      const stats = computeOverallStats();
+      return `
+        <!-- Hero Banner -->
+        <section class="relative overflow-hidden rounded-2xl bg-navy-900 dark:bg-navy-900 text-white p-6 sm:p-8 mb-8 border border-slate-800 shadow-lg">
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold mb-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                CSCA 2026–2027 Official Exam Structure
+              </div>
+              <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
+                Master the China Scholastic Competency Assessment
+              </h1>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Practice all 5 CSCA papers with bilingual English/中文 toggles for Math, Physics, and Chemistry, step-by-step worked solutions in Study Mode, and real-pace Timed Mock exams scored out of 100.
+              </p>
+              <div class="flex flex-wrap items-center gap-3 mt-5">
+                <button onclick="navigate('practice')" class="px-5 py-2.5 rounded-xl bg-white text-navy-900 font-semibold text-sm hover:bg-slate-100 transition-smooth shadow-sm">
+                  Open Practice Hub
+                </button>
+                <button onclick="navigate('mock')" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-500 transition-smooth shadow-sm">
+                  Start Timed Mock
+                </button>
+                <button onclick="toggleGuideModal(true)" class="px-4 py-2.5 rounded-xl bg-white/10 text-white font-medium text-sm hover:bg-white/15 border border-white/15 transition-smooth">
+                  Quick Formula Guide
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Stats Summary -->
+            <div class="grid grid-cols-2 gap-3 shrink-0 w-full lg:w-72">
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+                <div class="text-xs text-slate-400">Sessions</div>
+                <div class="text-2xl font-bold mt-0.5">${stats.sessions}</div>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+                <div class="text-xs text-slate-400">Avg Score</div>
+                <div class="text-2xl font-bold mt-0.5 text-emerald-400">${stats.avgScore}<span class="text-xs font-normal text-slate-400">/100</span></div>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+                <div class="text-xs text-slate-400">Questions</div>
+                <div class="text-2xl font-bold mt-0.5">${stats.totalQ}</div>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+                <div class="text-xs text-slate-400">Accuracy</div>
+                <div class="text-2xl font-bold mt-0.5">${stats.avgAcc}%</div>
+              </div>
+            </div>
+          </div>
+          <!-- Decorative Blur -->
+          <div class="absolute -right-20 -top-20 w-72 h-72 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        </section>
+
+        <!-- Subject Cards Grid -->
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">All 5 CSCA Subjects</h2>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Bilingual toggle active: <strong>${state.lang === 'zh' ? '中文' : 'EN'}</strong></span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          ${SUBJECTS.map(renderSubjectCard).join('')}
+        </div>
+      `;
+    }
+
+    function renderSubjectCard(s) {
+      const sampleCount = QUESTION_BANK[s.id].length;
+      const subjHistory = state.history.filter(h => h.subjectId === s.id);
+      const bestScore = subjHistory.length ? Math.max(...subjHistory.map(h => h.score)) : null;
+
+      return `
+        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-smooth">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${s.badgeClass}">
+                ${s.bilingual ? 'EN / 中文' : '中文 Only'}
+              </span>
+              ${bestScore !== null ? `<span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Best: ${bestScore}/100</span>` : `<span class="text-xs text-slate-400">Not attempted</span>`}
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">${s.name}</h3>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mb-3">${s.nameZh}</div>
+
+            <!-- Official CSCA Spec Pill Row -->
+            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-navy-800/70 rounded-xl px-3 py-2 mb-4">
+              <span class="font-semibold">${s.mcqs} MCQs</span>
+              <span class="text-slate-300 dark:text-slate-600">·</span>
+              <span>${s.minutes} min</span>
+              <span class="text-slate-300 dark:text-slate-600">·</span>
+              <span>${s.secPerQ}s/Q</span>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${s.topics.slice(0, 4).map(t => `<span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-400">${t}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <button onclick="startQuiz('${s.id}', 'study')" class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-navy-800 text-slate-800 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-navy-700 transition-smooth">
+              Study Mode
+            </button>
+            <button onclick="startQuiz('${s.id}', 'mock')" class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-navy-900 dark:bg-indigo-600 text-white hover:opacity-90 transition-smooth">
+              Timed Mock
+            </button>
+          </div>
+          <div class="text-[11px] text-center text-slate-400 mt-2">${sampleCount} realistic practice Qs loaded</div>
+        </div>
+      `;
+    }
+
+    function renderModeHub(mode) {
+      const isMock = mode === 'mock';
+      return `
+        <div class="mb-6">
+          <h1 class="text-2xl font-bold text-slate-900 dark:text-white">${isMock ? 'Timed Mock Exams' : 'Practice Hub (Study Mode)'}</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            ${isMock
+              ? 'Simulated CSCA pace with live countdown timer (75s/Q for Math/Phys/Chem, 67.5s/Q for Chinese), review flags, and score out of 100.'
+              : 'Instant feedback after every answer with bilingual step-by-step worked solutions.'}
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          ${SUBJECTS.map(s => `
+            <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${s.badgeClass}">${s.bilingual ? 'EN / 中文' : '中文 Only'}</span>
+                  <span class="text-xs font-medium text-slate-500">${QUESTION_BANK[s.id].length} sample Qs</span>
+                </div>
+                <h3 class="font-bold text-slate-900 dark:text-white">${s.name}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Official: ${s.mcqs} MCQs · ${s.minutes} min · Pace: ${s.secPerQ}s per question</p>
+              </div>
+              <button onclick="startQuiz('${s.id}', '${mode}')" class="w-full py-2.5 rounded-xl text-sm font-semibold ${isMock ? 'bg-navy-900 dark:bg-indigo-600 text-white' : 'bg-emerald-600 text-white'} hover:opacity-90 transition-smooth">
+                ${isMock ? `Launch Timed Mock (${formatTime(Math.round(QUESTION_BANK[s.id].length * s.secPerQ))})` : 'Start Study Session'}
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 7. INTERACTIVE QUIZ VIEW (Study & Timed Mock)
+    // =========================================================
+    function renderQuizView() {
+      const qz = state.quiz;
+      if (!qz) return renderDashboard();
+      const subject = getSubject(qz.subjectId);
+      const q = qz.questions[qz.currentIndex];
+      const chosen = qz.answers[qz.currentIndex];
+      const isAnswered = chosen !== undefined;
+      const isStudy = qz.mode === 'study';
+      const isFlagged = !!qz.flagged[qz.currentIndex];
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsList = subject.bilingual ? (q.options[state.lang] || q.options.en) : q.options.zh;
+      const answeredCount = Object.keys(qz.answers).length;
+      const progressPct = Math.round(((qz.currentIndex + 1) / qz.questions.length) * 100);
+
+      return `
+        <!-- Top Quiz Bar -->
+        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${subject.badgeClass}">${subject.short}</span>
+            <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              ${isStudy ? 'Study Mode' : 'Timed Mock Mode'}
+            </span>
+            ${!subject.bilingual ? `<span class="text-[11px] px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 font-medium">中文 Paper</span>` : ''}
+          </div>
+          <div class="flex items-center gap-3">
+            ${!isStudy ? `
+              <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-navy-800 font-mono text-sm font-bold text-slate-900 dark:text-white">
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span id="quiz-timer">${formatTime(qz.remainingSeconds)}</span>
+              </div>
+            ` : ''}
+            <button onclick="openConfirmModal('Finish & Score Session?', 'You have answered ${answeredCount} of ${qz.questions.length} questions.', finishQuiz)" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-500 transition-smooth">
+              Submit Exam
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-5">
+          <!-- Main Question Area -->
+          <div class="lg:col-span-3 space-y-4">
+            <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+              <!-- Progress & Topic Badge -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Question ${qz.currentIndex + 1} of ${qz.questions.length}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300">${q.topic}</span>
+                </div>
+                <button onclick="toggleFlag()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium border transition-smooth ${isFlagged ? 'bg-amber-50 border-amber-300 text-amber-700 dark:bg-amber-500/20 dark:border-amber-500/40 dark:text-amber-300' : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-50 dark:hover:bg-navy-800'}">
+                  <svg class="w-3.5 h-3.5" fill="${isFlagged ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
+                  ${isFlagged ? 'Flagged' : 'Flag'}
+                </button>
+              </div>
+              <div class="w-full h-1.5 bg-slate-100 dark:bg-navy-800 rounded-full overflow-hidden mb-5">
+                <div class="h-full bg-indigo-600 transition-smooth" style="width:${progressPct}%"></div>
+              </div>
+
+              <!-- Question Stem -->
+              <h2 class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white leading-relaxed mb-6">
+                ${getText(q.q, subject.bilingual)}
+              </h2>
+
+              <!-- Options Grid -->
+              <div class="space-y-3">
+                ${optionsList.map((optText, idx) => {
+                  let cls = 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-500/10';
+                  let badgeCls = 'bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300';
+                  if (isStudy && isAnswered) {
+                    if (idx === q.answer) {
+                      cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-100';
+                      badgeCls = 'bg-emerald-600 text-white';
+                    } else if (idx === chosen && chosen !== q.answer) {
+                      cls = 'border-coral-500 bg-rose-50 dark:bg-rose-500/15 text-rose-900 dark:text-rose-100';
+                      badgeCls = 'bg-coral-600 text-white';
+                    } else {
+                      cls = 'border-slate-200 dark:border-slate-800 opacity-60';
+                    }
+                  } else if (idx === chosen) {
+                    cls = 'border-indigo-600 bg-indigo-50 dark:bg-indigo-500/20 text-indigo-950 dark:text-white ring-1 ring-indigo-600';
+                    badgeCls = 'bg-indigo-600 text-white';
+                  }
+
+                  return `
+                    <button onclick="selectOption(${idx})" class="w-full text-left flex items-center gap-3.5 p-4 rounded-xl border transition-smooth ${cls}">
+                      <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold shrink-0 ${badgeCls}">${letters[idx]}</span>
+                      <span class="text-sm sm:text-base font-medium">${optText}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Study Mode Instant Explanation Drawer -->
+              ${isStudy && isAnswered ? `
+                <div class="mt-6 p-4 rounded-xl border ${chosen === q.answer ? 'bg-emerald-50/70 border-emerald-200 dark:bg-emerald-500/10 dark:border-emerald-500/30' : 'bg-rose-50/70 border-rose-200 dark:bg-rose-500/10 dark:border-rose-500/30'} animate-fade-in">
+                  <div class="flex items-center gap-2 font-bold text-sm mb-1.5 ${chosen === q.answer ? 'text-emerald-700 dark:text-emerald-400' : 'text-coral-600 dark:text-coral-400'}">
+                    ${chosen === q.answer ? 'Correct Answer!' : `Incorrect — Correct option is ${letters[q.answer]}`}
+                  </div>
+                  <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                    <strong>Worked Solution:</strong> ${getText(q.exp, subject.bilingual)}
+                  </p>
+                </div>
+              ` : ''}
+
+              <!-- Prev / Next Footer -->
+              <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <button onclick="jumpToQuestion(${qz.currentIndex - 1})" ${qz.currentIndex === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 hover:bg-slate-200 dark:hover:bg-navy-700 transition-smooth">
+                  ← Previous
+                </button>
+                ${qz.currentIndex < qz.questions.length - 1 ? `
+                  <button onclick="jumpToQuestion(${qz.currentIndex + 1})" class="px-5 py-2 rounded-xl text-sm font-semibold bg-navy-900 dark:bg-indigo-600 text-white hover:opacity-90 transition-smooth">
+                    Next Question →
+                  </button>
+                ` : `
+                  <button onclick="finishQuiz()" class="px-5 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-500 transition-smooth">
+                    Finish & View Score
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Navigation Palette -->
+          <div class="lg:col-span-1">
+            <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm sticky top-24">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Question Palette</h3>
+                <span class="text-xs text-slate-500">${answeredCount}/${qz.questions.length} done</span>
+              </div>
+              <div class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-4 gap-2 mb-4">
+                ${qz.questions.map((_, i) => {
+                  const isCurr = i === qz.currentIndex;
+                  const ans = qz.answers[i] !== undefined;
+                  const flg = !!qz.flagged[i];
+                  let cls = 'bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 border-transparent';
+                  if (isStudy && ans) {
+                    cls = qz.answers[i] === qz.questions[i].answer
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : 'bg-coral-600 text-white border-coral-600';
+                  } else if (ans) {
+                    cls = 'bg-indigo-600 text-white border-indigo-600';
+                  }
+                  if (flg) cls += ' ring-2 ring-amber-400';
+                  if (isCurr) cls += ' ring-2 ring-offset-2 ring-navy-900 dark:ring-white dark:ring-offset-navy-900';
+                  return `<button onclick="jumpToQuestion(${i})" class="h-9 rounded-lg text-xs font-bold border transition-smooth ${cls}">${i + 1}</button>`;
+                }).join('')}
+              </div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 space-y-1 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded bg-indigo-600 inline-block"></span> Answered</div>
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded border-2 border-amber-400 inline-block"></span> Flagged for review</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 8. RESULTS SUMMARY & PROGRESS ANALYTICS
+    // =========================================================
+    function renderSummaryView(record) {
+      if (!record) return renderResultsHistory();
+      const subject = getSubject(record.subjectId);
+      const letters = ['A', 'B', 'C', 'D'];
+      const missed = record.details.filter(d => !d.isCorrect);
+
+      return `
+        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm mb-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg text-xs font-semibold border ${subject.badgeClass} mb-2">
+                ${record.subjectName} · ${record.mode === 'mock' ? 'Timed Mock' : 'Study Mode'}
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Session Results</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Scored on the official CSCA 0–100 scale.</p>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-24 h-24 rounded-2xl bg-navy-900 dark:bg-indigo-600 text-white flex flex-col items-center justify-center shadow-md">
+                <span class="text-3xl font-extrabold leading-none">${record.score}</span>
+                <span class="text-[11px] text-slate-300 mt-1">/ 100</span>
+              </div>
+              <div class="space-y-1 text-sm">
+                <div><span class="text-slate-500">Accuracy:</span> <strong class="text-emerald-600 dark:text-emerald-400">${record.accuracy}%</strong></div>
+                <div><span class="text-slate-500">Correct:</span> <strong>${record.correct} / ${record.total}</strong></div>
+                <div><span class="text-slate-500">Time spent:</span> <strong>${formatTime(record.timeSpentSec)}</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Topic-by-Topic Breakdown Bar Chart -->
+          <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white mb-4">Topic-by-Topic Breakdown</h2>
+            <div class="space-y-3">
+              ${Object.entries(record.topicStats).map(([topic, st]) => {
+                const pct = Math.round((st.correct / st.total) * 100);
+                const barColor = pct >= 80 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-coral-500';
+                return `
+                  <div>
+                    <div class="flex items-center justify-between text-xs mb-1">
+                      <span class="font-medium text-slate-700 dark:text-slate-200">${topic}</span>
+                      <span class="text-slate-500">${st.correct}/${st.total} (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 dark:bg-navy-800 rounded-full overflow-hidden">
+                      <div class="h-full ${barColor} rounded-full transition-smooth" style="width:${pct}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 mt-6 pt-5 border-t border-slate-100 dark:border-slate-800">
+            <button onclick="startQuiz('${record.subjectId}', '${record.mode}')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-navy-900 dark:bg-indigo-600 text-white hover:opacity-90 transition-smooth">Retake Subject</button>
+            <button onclick="navigate('results')" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-navy-800 text-slate-800 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-navy-700 transition-smooth">View All History</button>
+            <button onclick="navigate('dashboard')" class="px-4 py-2 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-navy-800 transition-smooth">Back to Dashboard</button>
+          </div>
+        </div>
+
+        <!-- Review Missed Questions -->
+        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-4">
+            ${missed.length ? `Review Missed Questions (${missed.length})` : 'Perfect Score — No Missed Questions!'}
+          </h2>
+          <div class="space-y-4">
+            ${missed.map((item, idx) => {
+              const opts = subject.bilingual ? (item.options[state.lang] || item.options.en) : item.options.zh;
+              return `
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/60 border border-slate-200 dark:border-slate-700">
+                  <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+                    <span class="font-semibold">${item.topic}</span>
+                    <span class="text-coral-600 dark:text-coral-400 font-semibold">Your choice: ${item.chosen !== undefined ? letters[item.chosen] : 'Skipped'} · Correct: ${letters[item.answer]}</span>
+                  </div>
+                  <div class="font-semibold text-sm text-slate-900 dark:text-white mb-2">${getText(item.q, subject.bilingual)}</div>
+                  <div class="text-xs text-emerald-700 dark:text-emerald-400 font-medium mb-1.5">Correct Option: ${letters[item.answer]}. ${opts[item.answer]}</div>
+                  <div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong>Solution:</strong> ${getText(item.exp, subject.bilingual)}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderResultsHistory() {
+      const stats = computeOverallStats();
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Results & Progress Analytics</h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">All completed sessions are stored locally in your browser.</p>
+          </div>
+          ${state.history.length ? `
+            <button onclick="openConfirmModal('Clear all history?', 'This will permanently delete your saved session history.', () => { state.history = []; saveHistory(); render(); showToast('History cleared.'); })" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-coral-600 border border-rose-200 dark:border-rose-500/30 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-smooth">
+              Clear History
+            </button>
+          ` : ''}
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            <div class="text-xs text-slate-500">Completed Sessions</div>
+            <div class="text-2xl font-extrabold mt-1">${stats.sessions}</div>
+          </div>
+          <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            <div class="text-xs text-slate-500">Average Score</div>
+            <div class="text-2xl font-extrabold mt-1 text-emerald-600 dark:text-emerald-400">${stats.avgScore}/100</div>
+          </div>
+          <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            <div class="text-xs text-slate-500">Questions Answered</div>
+            <div class="text-2xl font-extrabold mt-1">${stats.totalQ}</div>
+          </div>
+          <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            <div class="text-xs text-slate-500">Overall Accuracy</div>
+            <div class="text-2xl font-extrabold mt-1">${stats.avgAcc}%</div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+          ${state.history.length === 0 ? `
+            <div class="p-12 text-center">
+              <div class="text-slate-400 text-sm mb-4">No completed sessions yet. Launch a Study Mode or Timed Mock session to begin tracking your progress.</div>
+              <button onclick="navigate('dashboard')" class="px-5 py-2.5 rounded-xl bg-navy-900 dark:bg-indigo-600 text-white text-sm font-semibold">Go to Dashboard</button>
+            </div>
+          ` : `
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 dark:bg-navy-800/80 text-xs uppercase text-slate-500 dark:text-slate-400">
+                  <tr>
+                    <th class="px-5 py-3">Subject</th>
+                    <th class="px-5 py-3">Mode</th>
+                    <th class="px-5 py-3">Score</th>
+                    <th class="px-5 py-3">Accuracy</th>
+                    <th class="px-5 py-3">Time</th>
+                    <th class="px-5 py-3">Date</th>
+                    <th class="px-5 py-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  ${state.history.map((h, i) => `
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-navy-800/40">
+                      <td class="px-5 py-3.5 font-semibold text-slate-900 dark:text-white">${h.subjectName}</td>
+                      <td class="px-5 py-3.5 text-xs">${h.mode === 'mock' ? 'Timed Mock' : 'Study Mode'}</td>
+                      <td class="px-5 py-3.5 font-bold ${h.score >= 70 ? 'text-emerald-600 dark:text-emerald-400' : 'text-coral-600 dark:text-coral-400'}">${h.score}/100</td>
+                      <td class="px-5 py-3.5">${h.accuracy}% (${h.correct}/${h.total})</td>
+                      <td class="px-5 py-3.5 font-mono text-xs">${formatTime(h.timeSpentSec)}</td>
+                      <td class="px-5 py-3.5 text-xs text-slate-500">${new Date(h.date).toLocaleDateString()}</td>
+                      <td class="px-5 py-3.5 text-right">
+                        <button onclick="state.lastResult = state.history[${i}]; state.view = 'summary'; render();" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Review</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 9. QUICK FORMULA & EXAM GUIDE MODAL
+    // =========================================================
+    function toggleGuideModal(show) {
+      const m = document.getElementById('guide-modal');
+      if (show) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        setGuideTab(state.guideTab || 'format');
+      } else {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    function setGuideTab(tab) {
+      state.guideTab = tab;
+      document.querySelectorAll('.guide-tab').forEach(btn => {
+        const active = btn.dataset.gtab === tab;
+        btn.className = `guide-tab px-3 py-2 text-xs font-semibold border-b-2 transition-smooth ${active ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`;
+      });
+      const content = document.getElementById('guide-content');
+      if (tab === 'format') {
+        content.innerHTML = `
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 dark:bg-navy-800 text-slate-600 dark:text-slate-300">
+                <tr><th class="p-3">Paper</th><th class="p-3">Questions</th><th class="p-3">Duration</th><th class="p-3">Language</th><th class="p-3">Score Scale</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr><td class="p-3 font-semibold">Mathematics</td><td class="p-3">48 MCQs</td><td class="p-3">60 min (75s/Q)</td><td class="p-3">EN / 中文</td><td class="p-3">0–100</td></tr>
+                <tr><td class="p-3 font-semibold">Physics</td><td class="p-3">48 MCQs</td><td class="p-3">60 min (75s/Q)</td><td class="p-3">EN / 中文</td><td class="p-3">0–100</td></tr>
+                <tr><td class="p-3 font-semibold">Chemistry</td><td class="p-3">48 MCQs</td><td class="p-3">60 min (75s/Q)</td><td class="p-3">EN / 中文</td><td class="p-3">0–100</td></tr>
+                <tr><td class="p-3 font-semibold">STEM Chinese</td><td class="p-3">80 MCQs</td><td class="p-3">90 min (67.5s/Q)</td><td class="p-3">中文 only</td><td class="p-3">0–100</td></tr>
+                <tr><td class="p-3 font-semibold">Humanities Chinese</td><td class="p-3">80 MCQs</td><td class="p-3">90 min (67.5s/Q)</td><td class="p-3">中文 only</td><td class="p-3">0–100</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Tip: Aim to flag tricky calculation items in Timed Mock mode and return to them after securing easier points.</p>
+        `;
+      } else if (tab === 'math') {
+        content.innerHTML = `
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700"><div class="font-bold mb-1">Quadratic Formula</div><code class="text-xs">x = (−b ± √(b² − 4ac)) / 2a</code></div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700"><div class="font-bold mb-1">Dot Product</div><code class="text-xs">a · b = a₁b₁ + a₂b₂ = |a||b|cosθ</code></div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700"><div class="font-bold mb-1">Power Rule (Derivative)</div><code class="text-xs">d/dx (xⁿ) = n·xⁿ⁻¹</code></div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700"><div class="font-bold mb-1">Logarithm Identity</div><code class="text-xs">log_b(x) = y  ⇔  bʸ = x</code></div>
+          </div>
+        `;
+      } else if (tab === 'physics') {
+        content.innerHTML = `
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700"><div class="font-bold mb-1">Kinematics</div><code class="text-xs">v = v₀ + at  |  h = v₀t + ½at²</code></div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700"><div class="font-bold mb-1">Newton’s 2nd Law</div><code class="text-xs">F_net = m·a</code></div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700"><div class="font-bold mb-1">Parallel Resistors</div><code class="text-xs">1/R_eq = 1/R₁ + 1/R₂</code></div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700"><div class="font-bold mb-1">Snell’s Law</div><code class="text-xs">n₁ sin(θ₁) = n₂ sin(θ₂)</code></div>
+          </div>
+        `;
+      } else {
+        content.innerHTML = `
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700"><div class="font-bold mb-1">Moles</div><code class="text-xs">n = m / M  |  c = n / V</code></div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700"><div class="font-bold mb-1">pH Definition</div><code class="text-xs">pH = −log₁₀[H⁺]</code></div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700"><div class="font-bold mb-1">Ideal Gas Law</div><code class="text-xs">PV = nRT</code></div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700"><div class="font-bold mb-1">Key Functional Groups</div><code class="text-xs">-OH (alcohol), -CHO (aldehyde), -COOH (acid)</code></div>
+          </div>
+        `;
+      }
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('guide-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'guide-modal') toggleGuideModal(false);
+    });
+
+    // =========================================================
+    // 10. INITIALIZE APP
+    // =========================================================
+    window.onload = function () {
+      loadState();
+      render();
+    };
+    // =========================================================
+// REAL EXAMS REGISTRY (Add new exam objects here!)
+// =========================================================
+const REAL_EXAMS = [
+  typeof CSCA_PHYSICS_APRIL_2026 !== "undefined" ? CSCA_PHYSICS_APRIL_2026 : null
+].filter(Boolean);
+
+let currentRealExam = null;
+let reAnswered = {}; // { qIndex: selectedOptionIndex }
+
+function hideAllOtherViews() {
+  // Hides the other main views inside <main>
+  document.querySelectorAll("main > section, main > div").forEach((el) => {
+    if (el.id !== "real-exams-view") el.classList.add("hidden");
+  });
+}
+
+function openRealExams() {
+  hideAllOtherViews();
+  const view = document.getElementById("real-exams-view");
+  view.classList.remove("hidden");
+  backToRealExamsList();
+  renderRealExamCards();
+}
+
+function backToRealExamsList() {
+  document.getElementById("real-exams-list-panel").classList.remove("hidden");
+  document.getElementById("real-exam-runner").classList.add("hidden");
+}
+
+function renderRealExamCards() {
+  const container = document.getElementById("real-exams-cards");
+  if (REAL_EXAMS.length === 0) {
+    container.innerHTML = `<p class="text-sm text-slate-500">No real exams loaded yet.</p>`;
+    return;
+  }
+
+  container.innerHTML = REAL_EXAMS.map((exam, idx) => `
+    <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm flex flex-col justify-between">
+      <div>
+        <span class="inline-block text-xs font-semibold uppercase tracking-wide px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 mb-2">
+          ${exam.subject}
+        </span>
+        <h3 class="font-bold text-lg mb-1">${exam.title}</h3>
+        <p class="text-xs text-slate-500 mb-4">
+          ${exam.questions.length} questions • ${exam.durationMinutes} min • Date: ${exam.date}
+        </p>
+      </div>
+      <button onclick="startRealExam(${idx})"
+        class="w-full py-2 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold hover:opacity-90 transition">
+        Start Real Exam
+      </button>
+    </div>
+  `).join("");
+}
+
+function startRealExam(idx) {
+  currentRealExam = REAL_EXAMS[idx];
+  reAnswered = {};
+
+  document.getElementById("real-exams-list-panel").classList.add("hidden");
+  document.getElementById("real-exam-runner").classList.remove("hidden");
+  document.getElementById("re-title").textContent = currentRealExam.title;
+  updateRealExamStats();
+
+  const container = document.getElementById("re-questions-container");
+  const letters = ["A", "B", "C", "D"];
+
+  container.innerHTML = currentRealExam.questions.map((q, qIdx) => `
+    <div id="re-q-${qIdx}" class="p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-semibold text-slate-500">Question ${q.num} • ${q.topic}</span>
+      </div>
+      <p class="font-medium mb-4">${q.question}</p>
+      <div class="grid gap-2">
+        ${q.options.map((opt, oIdx) => `
+          <button id="re-opt-${qIdx}-${oIdx}" onclick="selectRealExamOption(${qIdx}, ${oIdx})"
+            class="text-left px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm transition">
+            <span class="font-semibold mr-2">${letters[oIdx]}.</span> ${opt}
+          </button>
+        `).join("")}
+      </div>
+      <div id="re-exp-${qIdx}" class="hidden mt-4 p-3 rounded-lg text-sm"></div>
+    </div>
+  `).join("");
+}
+
+function selectRealExamOption(qIdx, oIdx) {
+  if (reAnswered[qIdx] !== undefined) return; // lock once answered
+  reAnswered[qIdx] = oIdx;
+
+  const q = currentRealExam.questions[qIdx];
+  const isCorrect = oIdx === q.answer;
+  const expBox = document.getElementById(`re-exp-${qIdx}`);
+
+  // Highlight buttons
+  q.options.forEach((_, idx) => {
+    const btn = document.getElementById(`re-opt-${qIdx}-${idx}`);
+    btn.disabled = true;
+    btn.classList.remove("hover:bg-slate-50", "dark:hover:bg-slate-800");
+    if (idx === q.answer) {
+      btn.classList.add("border-emerald-500", "bg-emerald-50", "dark:bg-emerald-950/40", "text-emerald-800", "dark:text-emerald-200");
+    } else if (idx === oIdx && !isCorrect) {
+      btn.classList.add("border-rose-500", "bg-rose-50", "dark:bg-rose-950/40", "text-rose-800", "dark:text-rose-200");
+    }
+  });
+
+  // Show explanation
+  expBox.classList.remove("hidden");
+  expBox.className = isCorrect
+    ? "mt-4 p-3 rounded-lg text-sm bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-100"
+    : "mt-4 p-3 rounded-lg text-sm bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-100";
+
+  expBox.innerHTML = `
+    <strong>${isCorrect ? "Correct!" : "Incorrect."}</strong> ${q.explanation}
+    ${q.note ? `<div class="mt-1 text-xs opacity-80"><em>Note: ${q.note}</em></div>` : ""}
+  `;
+
+  updateRealExamStats();
+}
+
+function updateRealExamStats() {
+  const total = currentRealExam.questions.length;
+  const answeredKeys = Object.keys(reAnswered);
+  const correct = answeredKeys.filter(
+    (k) => reAnswered[k] === currentRealExam.questions[k].answer
+  ).length;
+
+  document.getElementById("re-score").textContent = `Score: ${correct} / ${answeredKeys.length}`;
+  document.getElementById("re-progress").textContent = `${answeredKeys.length} of ${total} answered`;
+}
+  </script>
+</body>
+</html>
