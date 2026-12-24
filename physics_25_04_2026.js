@@ -113,6 +113,7 @@ const CSCA_PHYSICS_APRIL_2026 = {
       num: 14,
       topic: "Kinematics",
       question: "An object moves from point A to point C along a semicircle of radius 4 m, taking 2 s. The magnitude of its average velocity is:",
+      image: "images/apr26_q14.jpg",
       options: ["4 m/s", "0 m/s", "2 m/s", "8 m/s"],
       answer: 0,
       explanation: "Average velocity = displacement / time. The displacement from A to C is the diameter: 2R = 8 m. So v_avg = 8 / 2 = 4 m/s."
@@ -207,6 +208,7 @@ const CSCA_PHYSICS_APRIL_2026 = {
       num: 25,
       topic: "Electric Fields",
       question: "In the electric field diagram, field lines are denser at point b than at point a. Equal positive charges are placed at a and b. The relationship between F_a and F_b is:",
+      image: "images/apr26_q25.jpeg",
       options: ["Cannot be determined", "F_a = F_b", "F_a < F_b", "F_a > F_b"],
       answer: 2,
       explanation: "Denser electric field lines mean a stronger field (E_b > E_a). Since F = qE and q is equal, F_a < F_b."
@@ -256,6 +258,7 @@ const CSCA_PHYSICS_APRIL_2026 = {
       num: 31,
       topic: "Circular Motion",
       question: "A (inner) and B (outer) are two points on a rotating ceiling fan. At constant speed, the relationship between linear velocity v and angular velocity ω is:",
+      image: "images/apr26_q31.jpeg",
       options: ["v_A < v_B, ω_A < ω_B", "v_A = v_B, ω_A = ω_B", "v_A < v_B, ω_A = ω_B", "v_A > v_B, ω_A > ω_B"],
       answer: 2,
       explanation: "Points on the same rigid rotating body share the same angular velocity (ω_A = ω_B). Since v = ωr and r_A < r_B, v_A < v_B."
@@ -328,6 +331,7 @@ const CSCA_PHYSICS_APRIL_2026 = {
       num: 40,
       topic: "Work-Energy Theorem",
       question: "A 5 kg object starts from rest and slides 2 m down a 30° slope against a 5 N friction force. Its velocity at the bottom is: (g = 10 m/s²)",
+      image: "images/apr26_q40.jpeg",
       options: ["4 m/s", "2√5 m/s", "8 m/s", "5 m/s"],
       answer: 0,
       explanation: "Gravity component along slope = mg sin30° = 25 N. Net force = 25 − 5 = 20 N. Work = 20 × 2 = 40 J = ½mv² = 2.5v² → v² = 16 → v = 4 m/s."
@@ -360,6 +364,7 @@ const CSCA_PHYSICS_APRIL_2026 = {
       num: 44,
       topic: "Forces & Springs",
       question: "A small ball falls freely onto an upright lightweight spring until its velocity reaches zero. Which statement is correct?",
+      image: "images/apr26_q44.jpeg",
       options: [
         "After contact, the ball decelerates continuously with increasing acceleration until v = 0.",
         "Zero velocity and zero acceleration occur at maximum compression.",
@@ -373,6 +378,7 @@ const CSCA_PHYSICS_APRIL_2026 = {
       num: 45,
       topic: "Work & Energy",
       question: "A tower crane lifts a material of mass m vertically upward by a height h (with constant upward acceleration a). Which statement is correct?",
+      image: "images/apr26_q45.jpeg",
       options: [
         "The work done by the tension in the steel cable is m(a+g)h.",
         "The work done by gravity on the material is −mah.",
@@ -387,6 +393,7 @@ const CSCA_PHYSICS_APRIL_2026 = {
       num: 46,
       topic: "Circular Motion",
       question: "A bicycle has a front chainwheel (A), rear sprocket (B), and rear wheel (C) of different radii. Which statement about points A, B, and C on their edges is correct?",
+      image: "images/apr26_q46.jpeg",
       options: [
         "Points B and C have the same linear speed.",
         "Points A and B have the same linear speed.",
@@ -408,6 +415,7 @@ const CSCA_PHYSICS_APRIL_2026 = {
       num: 48,
       topic: "Curvilinear Motion",
       question: "A smoke particle follows a curved path (Q at a peak curving downward, P at a trough curving upward). Which statement is correct?",
+      image: "images/apr26_q48.jpeg",
       options: [
         "The velocity of the smoke particle is constant.",
         "The particle must be undergoing uniformly accelerated curvilinear motion.",
