@@ -112,6 +112,7 @@
         <button data-nav="dashboard" onclick="navigate('dashboard')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-smooth">Dashboard</button>
         <button data-nav="practice" onclick="navigate('practice')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-smooth">Practice Hub</button>
         <button data-nav="mock" onclick="navigate('mock')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-smooth">Timed Mock</button>
+        <button onclick="openRealExams()" id="nav-real-exams-mobile" class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Real Exams</button>
         <button data-nav="results" onclick="navigate('results')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-smooth">Results</button>
         <button onclick="toggleGuideModal(true)" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">Formulas</button>
       </div>
@@ -1541,6 +1542,7 @@ function startRealExam(idx) {
         <span class="text-xs font-semibold text-slate-500">Question ${q.num} • ${q.topic}</span>
       </div>
       <p class="font-medium mb-4">${q.question}</p>
+      ${q.image ? `<img src="${q.image}" alt="Question ${q.num} diagram" class="mb-4 max-w-full max-h-64 rounded-lg border border-slate-200 dark:border-slate-700 bg-white p-2" />` : ""}
       <div class="grid gap-2">
         ${q.options.map((opt, oIdx) => `
           <button id="re-opt-${qIdx}-${oIdx}" onclick="selectRealExamOption(${qIdx}, ${oIdx})"
