@@ -1547,7 +1547,7 @@ function startRealExam(idx) {
         ${q.options.map((opt, oIdx) => `
           <button id="re-opt-${qIdx}-${oIdx}" onclick="selectRealExamOption(${qIdx}, ${oIdx})"
             class="text-left px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm transition">
-            <span class="font-semibold mr-2">${letters[oIdx]}.</span> ${opt}
+            <span class="font-semibold mr-2">${letters[oIdx]}.</span> ${q.optionImages && q.optionImages[oIdx] ? `<img src="${q.optionImages[oIdx]}" alt="Option ${letters[oIdx]}" class="mt-1 max-h-40 rounded border border-slate-200 dark:border-slate-700 bg-white p-1" />` : opt}
           </button>
         `).join("")}
       </div>
