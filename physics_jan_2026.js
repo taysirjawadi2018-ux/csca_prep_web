@@ -380,6 +380,7 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 36,
       topic: "Kinematics",
       question: "A leaf falls along a curved trajectory with velocity vectors drawn at points a, b, c, and d. The correct velocity direction is always ( ).",
+      image: "images/jan26_q36.jpg",
       options: ["b", "c", "a", "d"],
       answer: 0,
       explanation: "Instantaneous velocity in curvilinear motion is always tangent to the trajectory in the direction of motion.",
@@ -389,6 +390,7 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 37,
       topic: "Work & Energy",
       question: "A student throws a basketball of mass m from height h at initial speed v, and it enters a basket at height H. Taking the ground as zero potential and ignoring air resistance, the mechanical energy entering the basket is ( ).",
+      image: "images/jan26_q37.jpg",
       options: [
         "½mv² + mgH",
         "½mv² + mg(H - h)",
@@ -423,6 +425,7 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 40,
       topic: "Circular Motion",
       question: "Two objects A and B of equal mass remain stationary on a uniformly rotating horizontal disk. Then ( ).",
+      image: "images/jan26_q40.jpg",
       options: [
         "The angular velocity of A is the same as B",
         "The linear velocity of A is the same as B",
@@ -444,6 +447,7 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 42,
       topic: "Electromagnetic Induction",
       question: "A fixed U-shaped metallic rail in a uniform perpendicular magnetic field has a movable rod ef. As rod ef slides to the left (shrinking the loop area), which statement is correct? ( )",
+      image: "images/jan26_q42.jpg",
       options: [
         "There is a current flowing through segment ae",
         "The magnetic flux passing through ebcf remains unchanged",
@@ -457,6 +461,7 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 43,
       topic: "Electrostatics",
       question: "Two identical metal spheres carry +Q at A and -5Q at B. Point charge q sits at C on line AB extended such that AB = BC. After touching A and B and returning them, the force on q changes from F₁ to F₂. What is F₁ / F₂? ( )",
+      image: "images/jan26_q43.jpg",
       options: ["21/10", "19/10", "21/16", "19/16"],
       answer: 3,
       explanation: "Let AB = BC = r. Initially, F₁ = kq |5Q/r² - Q/(2r)²| = (19/4)kqQ/r². After touching, each sphere has (-5Q + Q)/2 = -2Q. Then F₂ = kq |2Q/r² + 2Q/(2r)²| = (5/2)kqQ/r² = (10/4)kqQ/r². Ratio F₁ / F₂ = 19/10.",
@@ -474,6 +479,7 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 45,
       topic: "Newton's Second Law",
       question: "Four balls A (4m), B (3m), C (2m), and D (m) hang vertically connected by springs and a thin wire between B and C. When the wire between B and C is cut, the instant accelerations of B and C are, respectively, ( ).",
+      image: "images/jan26_q45.jpg",
       options: ["2g, 1.5g", "g, 1.5g", "g, 0.5g", "2g, 0.5g"],
       answer: 1,
       explanation: "Wait for exact spring positions in PDF: cutting the wire drops tension to 0 instantly while spring forces cannot jump instantaneously. Standard C–D spring keeps pulling C downward with mg, giving a_C = (2mg + mg)/2m = 1.5g."
@@ -482,6 +488,7 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 46,
       topic: "Electromagnetic Induction",
       question: "Parallel horizontal rails with resistor R sit in a vertical magnetic field. Rod ab moves uniformly to the right. Which statement is correct? ( )",
+      image: "images/jan26_q46.jpg",
       options: [
         "If external force is removed, rod ab maintains uniform motion",
         "Wire ab is not only subjected to tension force, but also to magnetic field force",
@@ -495,6 +502,7 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 47,
       topic: "Electrostatics",
       question: "A particle (mass m, charge q > 0) is projected horizontally at v₀ from P into a uniform downward electric field E. Line MN makes 45° with the horizontal. When the particle returns to MN, ( ).",
+      image: "images/jan26_q47.jpg",
       options: [
         "Angle between velocity and vertical is 30°",
         "Distance from P is (2√2 m v₀²) / (qE)",
