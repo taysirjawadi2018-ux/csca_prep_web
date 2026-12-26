@@ -88,12 +88,13 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 9,
       topic: "Kinematics Graphs",
       question: "Which of the following graphs represents the motion of a car moving on a straight line with constant acceleration? ( )",
-      options: [
-        "x–t graph: straight line through the origin with positive slope",
-        "v–t graph: straight line through the origin with positive slope",
-        "x–t graph: straight line with negative slope",
-        "v–t graph: horizontal line"
-      ],
+      options: ["A", "B", "C", "D"],
+      optionImages: [
+  "images/jan26_q9_a.jpg",
+  "images/jan26_q9_b.jpg",
+  "images/jan26_q9_c.jpg",
+  "images/jan26_q9_d.jpg"
+],
       answer: 1,
       explanation: "Constant acceleration means velocity changes linearly with time (a = Δv/Δt = constant), which is represented by a slanted straight line on a v–t graph.",
       note: "Refer to the original PDF for the four graph images."
