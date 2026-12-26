@@ -119,6 +119,7 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 12,
       topic: "Kinematics Graphs",
       question: "From the x–t graph of a toy car moving from x = 0 to x = 4 m in 0–4 s and back to x = 0 in 4–5 s, which statement is correct? ( )",
+      image: "images/jan26_q12.jpg",
       options: [
         "Within 0–4 seconds, the displacement of the toy car's movement is 8 m",
         "Within 0–4 seconds, the speed of the toy car is 1.0 m/s",
@@ -140,6 +141,7 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 14,
       topic: "Friction",
       question: "An object with mass 1 kg slides to the right along horizontal ground. Given that the sliding friction force is 3 N and g = 10 m/s², the coefficient of kinetic friction μ is ( ).",
+      image: "images/jan26_q14.jpg",
       options: ["0.2", "0.3", "1", "0.4"],
       answer: 1,
       explanation: "f = μN = μmg → μ = f / (mg) = 3 / (1 × 10) = 0.3."
@@ -173,6 +175,7 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 18,
       topic: "Simple Harmonic Motion",
       question: "A spring oscillator performs SHM between A and B around equilibrium O. The ball completes 5 full oscillations in 60 seconds. (Note: distance AB in original PDF prints as '1 cm' typo for '12 cm'.) Which statement is correct?",
+      image: "images/jan26_q18.jpg",
       options: [
         "If timing starts at O, the distance traveled within 3 seconds is 24 cm",
         "The ball travels 12 cm in one complete oscillation",
@@ -216,6 +219,7 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 22,
       topic: "Waves",
       question: "A simple harmonic transverse wave propagates along +x at speed v = 10 m/s. From the waveform at t = 0 (one full wave spans x = 0 to x = 8 m, amplitude = 6 cm), which statement is correct?",
+      image: "images/jan26_q22.jpg",
       options: [
         "The wavelength is 12 m, the period is 1.2 s",
         "The wavelength is 4 m, the period is 0.4 s",
@@ -243,6 +247,7 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 24,
       topic: "Circuits",
       question: "In a circuit with resistor R = 2 Ω, when switch S is open the voltmeter reads 3 V; when S is closed it reads 2 V. The internal resistance r of the power supply is ( ).",
+      image: "images/jan26_q24.jpg",
       options: ["3 Ω", "2 Ω", "4 Ω", "1 Ω"],
       answer: 3,
       explanation: "Open circuit gives EMF E = 3 V. When closed, U = 2 V and I = U / R = 2 / 2 = 1 A. Since E = U + Ir, we get 3 = 2 + 1·r → r = 1 Ω.",
@@ -294,6 +299,7 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 29,
       topic: "Electrostatics",
       question: "Three point charges A, B, and C sit at the vertices of an equilateral triangle, with A and B both positive. The resultant force F_A on A makes an angle less than 60° with the extension line of BA. What is charge C? ( )",
+      image: "images/jan26_q29.jpg",
       options: [
         "Positively charged, charge amount less than B",
         "Negatively charged, charge amount greater than B",
@@ -307,6 +313,7 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 30,
       topic: "Electrostatics",
       question: "Two parallel metal plates M and N with equal and opposite charges produce a uniform electric field between them, with P and Q at different points along the field lines. Which statement is correct? ( )",
+      image: "images/jan26_q30.jpg",
       options: [
         "M has positive charge, N has negative charge",
         "P and Q have equal field strength",
@@ -336,6 +343,7 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 33,
       topic: "Electromagnetic Induction",
       question: "A rectangular metal frame abcd sits to the right of a long straight wire carrying upward current I (increasing uniformly with time). Which statement is correct? ( )",
+      image: "images/jan26_q33.jpg",
       options: [
         "The induced current in the frame has direction a → b → c → d → a",
         "The induced current in the frame gradually increases",
@@ -349,6 +357,7 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 34,
       topic: "Electrostatics",
       question: "In the electric field line diagram shown, lines are closer together near point a and farther apart near point b. Which statement is correct? ( )",
+      image: "images/jan26_q34.jpg",
       options: [
         "The electric field strength at point b is greater than that at point a",
         "The electric field strength at point a is greater than that at point b",
@@ -362,6 +371,7 @@ const CSCA_PHYSICS_JAN_2026 = {
       num: 35,
       topic: "Optics",
       question: "A light beam travels through a semi-circular glass cylinder toward its center O at incident angle α = 30°. The reflected beam 1 and refracted beam 2 are perpendicular to each other. The refractive index of the glass is ( ).",
+      image: "images/jan26_q35.jpg",
       options: ["√3", "√2", "1/√3", "√3/2"],
       answer: 0,
       explanation: "Since reflected and refracted rays are perpendicular, the refraction angle in air is r = 90° - 30° = 60°. Using Snell's law: n·sin(30°) = 1·sin(60°) → n = √3."
