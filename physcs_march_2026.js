@@ -57,6 +57,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 7,
       topic: "Circular Motion",
       question: "An outdoor fitness device is shown in the figure. As the wheel rotates, the linear velocities at the points A and B (where B is closer to the center than A, or vice versa—check diagram) have a relation given by ( ).",
+      image: "images/mar26_q7.jpg",
       options: ["Unable to determine", "v_B < v_A", "v_B > v_A", "v_B = v_A"],
       answer: 1,
       explanation: "All points on a rigidly rotating wheel share the same angular velocity ω. Since v = ωr, the point farther from the axis has a greater linear velocity. With A on the outer rim and B closer to the center, v_B < v_A.",
@@ -90,6 +91,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 11,
       topic: "Simple Harmonic Motion",
       question: "In the displacement-time graph of a simple harmonic vibration shown, points A and B are at the same displacement x on opposite sides of the peak. The relationship of the speeds at points A and B is ( ).",
+      image: "images/mar26_q11.jpg",
       options: ["v_A = v_B", "Cannot be compared", "v_A > v_B", "v_A < v_B"],
       answer: 0,
       explanation: "Speed is the magnitude of the slope of the x–t graph. Because points A and B have the same displacement amplitude from equilibrium in SHM, their slopes have equal magnitude (opposite sign), so v_A = v_B."
@@ -98,6 +100,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 12,
       topic: "Kinematics Graphs",
       question: "A toy car moves along a straight line from x = 0 to x = 4 m in 0–4 s, then returns to x = 0 from 4–5 s. Which of the following statements is correct?",
+      image: "images/mar26_q12.jpg",
       options: [
         "Within 0–4 seconds, the speed of the toy car is 1.0 m/s",
         "Within 0–5 seconds, the speed of the toy car is 0.8 m/s",
@@ -120,6 +123,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 14,
       topic: "Kinematics Graphs",
       question: "The figure shows the displacement-time graph of two moving objects A and B. During 0–30 s, both start at the origin and meet at x = 30 m at t = 30 s. The average speeds v_A and v_B satisfy ( ).",
+      image: "images/mar26_q14.jpg",
       options: ["v_A = v_B", "v_A < v_B", "v_A > v_B", "Cannot be compared"],
       answer: 0,
       explanation: "Over the same time interval (0–30 s), both objects cover the same displacement (30 m) monotonically in the graph, so their average speeds are equal: v_A = v_B.",
@@ -129,6 +133,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 15,
       topic: "Work & Energy",
       question: "From the velocity-time graph of a 5 kg block: at t = 0 s, v = 2 m/s; at t = 6 s, v = 0 m/s. Its kinetic energy change (magnitude of loss) between t = 0 and t = 6 s is ( ).",
+      image: "images/mar26_q15.jpg",
       options: ["40 J", "30 J", "0 J", "10 J"],
       answer: 3,
       explanation: "Initial kinetic energy E_k0 = ½mv₀² = ½(5)(2²) = 10 J. Final kinetic energy E_k = ½(5)(0²) = 0 J. The magnitude of the change in kinetic energy is 10 J."
@@ -145,12 +150,13 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 17,
       topic: "Kinematics Graphs",
       question: "Which of the following x–t graphs does NOT represent uniform linear motion? ( )",
-      options: [
-        "Straight line starting at x₀ with positive slope",
-        "Horizontal straight line at x = x₀",
-        "Straight line starting at origin with positive slope",
-        "Straight line starting at origin with negative slope"
-      ],
+      options: ["A", "B", "C", "D"],
+      optionImages: [
+  "images/mar26_q17_a.jpg",
+  "images/mar26_q17_b.jpg", 
+  "images/mar26_q17_c.jpg",
+  "images/mar26_q17_d.jpg"
+],
       answer: 1,
       explanation: "Uniform linear motion requires a constant non-zero velocity, which appears as a slanted straight line on an x–t graph. A horizontal line means the object is at rest (v = 0).",
       note: "Refer to the original PDF for the exact four x–t graph choices."
@@ -196,6 +202,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 22,
       topic: "Work & Energy",
       question: "A block moves a distance x₀ horizontally to the right under a force F at angle α to the horizontal. The work done by F is ( ).",
+      image: "images/mar26_q22.jpg",
       options: ["F x₀ cos α", "F x₀ / sin α", "F x₀ sin α", "F x₀ / cos α"],
       answer: 0,
       explanation: "Work done by a constant force is W = F · d · cos α = F x₀ cos α."
@@ -204,12 +211,13 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 23,
       topic: "Projectile Motion",
       question: "Which diagram correctly shows the velocity (v) and acceleration (a) directions of a projectile? ( )",
-      options: [
-        "Diagram A",
-        "Diagram B (v horizontal everywhere, a downward)",
-        "Diagram C (v tangent to the curve, a always vertically downward)",
-        "Diagram D"
-      ],
+      options: ["A", "B", "C", "D"],
+      optionImages: [
+  "images/mar26_q23_a.jpg",
+  "images/mar26_q23_b.jpg",
+  "images/mar26_q23_c.jpg",
+  "images/mar26_q23_d.jpg"
+],
       answer: 2,
       explanation: "For a projectile in free fall, velocity v is always tangent to the parabolic path, while acceleration a = g is always constant and vertically downward."
     },
@@ -233,6 +241,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 26,
       topic: "Electric Current",
       question: "A resistor of resistance R has voltage U applied across it. The graph of charge q passing through its cross-section versus time t has a slope representing ( ).",
+      image: "images/mar26_q26.jpg",
       options: ["R", "U / R", "1 / R", "U"],
       answer: 1,
       explanation: "The slope of a q–t graph is Δq / Δt = I (current). By Ohm's Law, I = U / R."
@@ -254,6 +263,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 28,
       topic: "Optics",
       question: "A light ray strikes a mirror at 30° to the mirror surface (as shown in the figure). The angle of reflection is ( ).",
+      image: "images/mar26_q28.jpg",
       options: ["0°", "60°", "45°", "30°"],
       answer: 1,
       explanation: "The angle of incidence is measured from the normal to the surface: i = 90° - 30° = 60°. By the law of reflection, r = i = 60°."
@@ -270,6 +280,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 30,
       topic: "Electrostatics",
       question: "In a uniform electric field E, a thin rod ab of length L makes angle θ with the field. The potential difference between ends a and b is ( ).",
+      image: "images/mar26_q30.jpg",
       options: ["EL sin θ", "0", "EL cos θ", "EL"],
       answer: 2,
       explanation: "In a uniform electric field, U = E·d, where d = L cos θ is the projection of the length along the direction of the field. Thus U = EL cos θ."
@@ -278,6 +289,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 31,
       topic: "Optics",
       question: "A ray of light enters the surface of glass (n = √2) from air. Total internal reflection would occur when the angle of incidence i exceeds ( ).",
+      image: "images/mar26_q31.jpg",
       options: ["45°", "30°", "Total internal reflection would not occur", "60°"],
       answer: 2,
       explanation: "Total internal reflection can only occur when light travels from a denser medium to a less dense medium (e.g., glass to air), NOT from air into glass."
@@ -286,12 +298,12 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 32,
       topic: "Thermodynamics",
       question: "In the P–T graph of an ideal gas: first the line goes straight through the origin toward lower T and P, then it moves vertically upward at constant T. The volume of the gas is ( ).",
-      options: [
-        "First constant then decreasing",
-        "First decreasing then constant",
-        "First constant then increasing",
-        "First increasing then constant"
-      ],
+      options: ["A", "B", "C", "D"],
+      optionImages: [
+            "images/mar26_q32_a.jpg",
+            "images/mar26_q32_b.jpg",
+            "images/mar26_q32_c.jpg",
+            "images/mar26_q32_d.jpg"],
       answer: 0,
       explanation: "A straight line through the origin on a P–T graph means P/T = constant, so volume V is constant. Then, at constant T, pressure P increases vertically, so by Boyle's Law V decreases."
     },
@@ -307,6 +319,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 34,
       topic: "Electrostatics",
       question: "In the electric field line diagram shown, lines are closer together near point a and spread farther apart near point b. Which statement is correct? ( )",
+      image: "images/mar26_q34.jpg",
       options: [
         "The electric field strength at point a is greater than that at point b",
         "The electric field strength at points a and b is the same",
@@ -320,6 +333,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 35,
       topic: "Electromagnetic Induction",
       question: "In Faraday's electromagnetic induction coil experiment, which of the following does NOT cause the pointer of the ammeter to deflect? ( )",
+      image: "images/mar26_q35.jpg",
       options: [
         "When opening the switch",
         "Keeping the switch closed",
@@ -333,6 +347,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 36,
       topic: "Work & Energy",
       question: "In free fall, let E_p be gravitational potential energy and h be the distance fallen from rest (with ground as zero potential). Which graph correctly shows E_p vs. h? ( )",
+      image: "images/mar26_q36.jpg",
       options: [
         "Straight line sloping downward from E_p0 to 0",
         "Curve sloping downward",
@@ -347,6 +362,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 37,
       topic: "Friction",
       question: "A 10 kg object remains stationary on a rough horizontal surface under opposite horizontal forces F₁ = 18 N (right) and F₂ = 10 N (left). If μ = 0.2 and g = 10 m/s², the friction force on the object is ( ).",
+      image: "images/mar26_q37.jpg",
       options: [
         "10 N, towards the right",
         "8 N, towards the left",
@@ -369,6 +385,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 39,
       topic: "Electrostatics",
       question: "In the electric field line diagrams (A: radial inward/outward, B: dipole between two opposite charges, C: two equal charges repelling, D: parallel evenly spaced arrows pointing right), which statement is correct? ( )",
+      image: "images/mar26_q39.jpg",
       options: [
         "Diagram B shows the field of two equal but opposite point charges",
         "Diagram A shows the field of a negative point charge",
@@ -382,6 +399,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 40,
       topic: "Circular Motion",
       question: "Two objects A and B of equal mass sit at different radii on a horizontal disk rotating uniformly around a vertical axis, remaining stationary relative to the disk. Then ( ).",
+      image: "images/mar26_q40.jpg",
       options: [
         "The angular velocity of A is the same as B",
         "The angular velocity of A is smaller than that of B",
@@ -403,6 +421,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 42,
       topic: "Electrostatics",
       question: "In the electric field of a positive point charge Q, the potential difference between A (closer) and B (farther) is U. When a positive charge q is moved from B to A, then ( ).",
+      image: "images/mar26_q42.jpg",
       options: [
         "External force does work qU to overcome electric field force, and increases potential energy by qU",
         "External force does work QU to overcome electric field force, and decreases potential energy by QU",
@@ -425,6 +444,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 44,
       topic: "Kinematics",
       question: "A smooth wedge M with a horizontal top surface sits on a fixed incline plane. A smooth ball m rests on top of the wedge. When M is released from rest, before the ball hits the slope, the ball's trajectory is ( ).",
+      image: "images/mar26_q44.jpg",
       options: [
         "Irregular curve",
         "Straight line along the slope downwards",
@@ -438,6 +458,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 45,
       topic: "Lenz's Law",
       question: "When a bar magnet (N pole pointing down, S pole pointing up) passes vertically downward through a fixed coil from top to bottom, ( ).",
+      image: "images/mar26_q45.jpg",
       options: [
         "The induced current has direction b → (G) → a first, then a → (G) → b",
         "The induced current has direction a → (G) → b first, then b → (G) → a",
@@ -459,6 +480,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 47,
       topic: "Electromagnetic Induction",
       question: "Parallel horizontal metal rails are connected to a resistor R in a vertical uniform magnetic field. A frictionless conducting rod ab moves uniformly to the right. Which statement is correct? ( )",
+      image: "images/mar26_q47.jpg",
       options: [
         "The higher the speed of wire ab's movement, the smaller the required pulling force",
         "If the external force is removed after reaching a certain speed, wire ab maintains uniform motion",
@@ -472,6 +494,7 @@ const CSCA_PHYSICS_MARCH_2026 = {
       num: 48,
       topic: "Electromagnetic Induction",
       question: "A high-speed train (mass m, length s) has a rectangular wireframe of width L and resistance R underneath. It enters a uniform upward magnetic field B at speed v₀ against constant mechanical resistance f. Which statement is true? ( )",
+      image: "images/mar26_q48.jpg",
       options: [
         "From entering the station to stopping, the total charge passing through the circuit is q ≥ BLs / R",
         "From entering to stopping, the relation between q and BLs / R cannot be determined",
