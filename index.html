@@ -130,7 +130,7 @@
     <!-- Dynamic Views Rendered Here -->
     <div id="app-view" class="animate-fade-in"></div>
     <!-- REAL EXAMS VIEW -->
-<section id="real-exams-view" class="hidden max-w-4xl mx-auto px-4 py-8">
+<section id="real-exams-view" class="hidden max-w-6xl mx-auto px-4 py-8">
   <!-- List of available real exams -->
   <div id="real-exams-list-panel">
     <h2 class="text-2xl font-bold mb-2">Real CSCA Exams</h2>
@@ -141,20 +141,42 @@
   </div>
 
   <!-- Active real exam runner -->
-  <div id="real-exam-runner" class="hidden">
-    <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-200 dark:border-slate-700">
-      <div>
-        <button onclick="backToRealExamsList()" class="text-xs text-slate-500 hover:underline mb-1">← Back to Real Exams</button>
-        <h3 id="re-title" class="text-xl font-bold"></h3>
+    <div id="real-exam-runner" class="hidden">
+      <!-- Top Bar: Back, Title, Progress, Submit -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-slate-200 dark:border-slate-700">
+        <div>
+          <button onclick="backToRealExamsList()" class="text-xs text-slate-500 hover:underline mb-1">← Back to Real Exams</button>
+          <h3 id="re-title" class="text-xl font-bold text-slate-900 dark:text-white"></h3>
+          <p id="re-progress-text" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+        </div>
+        <button onclick="submitRealExam()" id="re-submit-btn"
+          class="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition">
+          Submit
+        </button>
       </div>
-      <div class="text-right">
-        <span id="re-score" class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">Score: 0 / 0</span>
-        <p id="re-progress" class="text-xs text-slate-500">0 answered</p>
-      </div>
-    </div>
 
-    <div id="re-questions-container" class="space-y-6"></div>
-  </div>
+      <!-- Main Exam Layout: Left Sidebar + Right Single Question -->
+      <div id="re-exam-layout" class="flex flex-col md:flex-row gap-6 items-start">
+        <!-- Left Sidebar: Question Number Grid -->
+        <aside class="w-full md:w-64 shrink-0 p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-3">
+            Questions
+          </div>
+          <div id="re-nav-grid" class="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-5 gap-2"></div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span>Current</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>Saved</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border border-slate-300 dark:border-slate-600 inline-block"></span>Unseen</span>
+          </div>
+        </aside>
+
+        <!-- Right Area: Active Question Card -->
+        <main id="re-question-card" class="flex-1 w-full p-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm"></main>
+      </div>
+
+      <!-- Results View (Shown after Submit) -->
+      <div id="re-results-view" class="hidden mt-4"></div>
+    </div>
 </section>
   </main>
 
@@ -1526,81 +1548,206 @@ function renderRealExamCards() {
   `).join("");
 }
 
+let reCurrentIndex = 0;
+let reSavedAnswers = {};    // saved when clicking Save / Save & Next
+let reTempSelection = null; // selected option before clicking Save
+let reSubmitted = false;
+
 function startRealExam(idx) {
   currentRealExam = REAL_EXAMS[idx];
-  reAnswered = {};
+  reCurrentIndex = 0;
+  reSavedAnswers = {};
+  reTempSelection = null;
+  reSubmitted = false;
 
   document.getElementById("real-exams-list-panel").classList.add("hidden");
   document.getElementById("real-exam-runner").classList.remove("hidden");
   document.getElementById("re-title").textContent = currentRealExam.title;
-  updateRealExamStats();
+  document.getElementById("re-exam-layout").classList.remove("hidden");
+  document.getElementById("re-results-view").classList.add("hidden");
+  document.getElementById("re-submit-btn").classList.remove("hidden");
 
-  const container = document.getElementById("re-questions-container");
-  const letters = ["A", "B", "C", "D"];
-
-  container.innerHTML = currentRealExam.questions.map((q, qIdx) => `
-    <div id="re-q-${qIdx}" class="p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm">
-      <div class="flex items-center justify-between mb-2">
-        <span class="text-xs font-semibold text-slate-500">Question ${q.num} • ${q.topic}</span>
-      </div>
-      <p class="font-medium mb-4">${q.question}</p>
-      ${q.image ? `<img src="${q.image}" alt="Question ${q.num} diagram" class="mb-4 max-w-full max-h-64 rounded-lg border border-slate-200 dark:border-slate-700 bg-white p-2" />` : ""}
-      <div class="grid gap-2">
-        ${q.options.map((opt, oIdx) => `
-          <button id="re-opt-${qIdx}-${oIdx}" onclick="selectRealExamOption(${qIdx}, ${oIdx})"
-            class="text-left px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm transition">
-            <span class="font-semibold mr-2">${letters[oIdx]}.</span> ${q.optionImages && q.optionImages[oIdx] ? `<img src="${q.optionImages[oIdx]}" alt="Option ${letters[oIdx]}" class="mt-1 max-h-40 rounded border border-slate-200 dark:border-slate-700 bg-white p-1" />` : opt}
-          </button>
-        `).join("")}
-      </div>
-      <div id="re-exp-${qIdx}" class="hidden mt-4 p-3 rounded-lg text-sm"></div>
-    </div>
-  `).join("");
+  renderRealExamSidebar();
+  renderCurrentRealExamQuestion();
 }
 
-function selectRealExamOption(qIdx, oIdx) {
-  if (reAnswered[qIdx] !== undefined) return; // lock once answered
-  reAnswered[qIdx] = oIdx;
+function renderRealExamSidebar() {
+  const total = currentRealExam.questions.length;
+  const savedCount = Object.keys(reSavedAnswers).length;
+  document.getElementById("re-progress-text").textContent =
+    `Saved: ${savedCount} / ${total} questions`;
 
-  const q = currentRealExam.questions[qIdx];
-  const isCorrect = oIdx === q.answer;
-  const expBox = document.getElementById(`re-exp-${qIdx}`);
+  const grid = document.getElementById("re-nav-grid");
+  grid.innerHTML = currentRealExam.questions.map((q, i) => {
+    const isCurrent = i === reCurrentIndex;
+    const isSaved = reSavedAnswers[i] !== undefined;
 
-  // Highlight buttons
-  q.options.forEach((_, idx) => {
-    const btn = document.getElementById(`re-opt-${qIdx}-${idx}`);
-    btn.disabled = true;
-    btn.classList.remove("hover:bg-slate-50", "dark:hover:bg-slate-800");
-    if (idx === q.answer) {
-      btn.classList.add("border-emerald-500", "bg-emerald-50", "dark:bg-emerald-950/40", "text-emerald-800", "dark:text-emerald-200");
-    } else if (idx === oIdx && !isCorrect) {
-      btn.classList.add("border-rose-500", "bg-rose-50", "dark:bg-rose-950/40", "text-rose-800", "dark:text-rose-200");
+    let style = "border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
+    if (isSaved) {
+      style = "bg-emerald-500 text-white border border-emerald-500 hover:bg-emerald-600";
+    }
+    if (isCurrent) {
+      style = "bg-indigo-600 text-white border border-indigo-600 ring-2 ring-indigo-300 dark:ring-indigo-500/40";
+    }
+
+    return `
+      <button onclick="jumpToRealExamQuestion(${i})"
+        class="h-9 rounded-lg text-xs font-semibold transition ${style}">
+        ${q.num}
+      </button>
+    `;
+  }).join("");
+}
+
+function jumpToRealExamQuestion(i) {
+  reCurrentIndex = i;
+  reTempSelection = reSavedAnswers[i] !== undefined ? reSavedAnswers[i] : null;
+  renderRealExamSidebar();
+  renderCurrentRealExamQuestion();
+}
+
+function pickTempOption(oIdx) {
+  reTempSelection = oIdx;
+  renderCurrentRealExamQuestion();
+}
+
+function saveAndNextRealExam() {
+  if (reTempSelection !== null) {
+    reSavedAnswers[reCurrentIndex] = reTempSelection;
+  }
+  const lastIdx = currentRealExam.questions.length - 1;
+  if (reCurrentIndex < lastIdx) {
+    reCurrentIndex++;
+    reTempSelection = reSavedAnswers[reCurrentIndex] !== undefined ? reSavedAnswers[reCurrentIndex] : null;
+  }
+  renderRealExamSidebar();
+  renderCurrentRealExamQuestion();
+}
+
+function renderCurrentRealExamQuestion() {
+  const q = currentRealExam.questions[reCurrentIndex];
+  const letters = ["A", "B", "C", "D"];
+  const card = document.getElementById("re-question-card");
+
+  // Render A/C on top row, B/D on bottom row (2x2 grid on sm+)
+  const order = [0, 2, 1, 3];
+
+  card.innerHTML = `
+    <div class="flex items-center justify-between mb-3">
+      <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+        Question ${q.num} of ${currentRealExam.questions.length} • ${q.topic}
+      </span>
+    </div>
+
+    <p class="text-base font-medium text-slate-900 dark:text-white mb-4 leading-relaxed">
+      ${q.num}. ${q.question}
+    </p>
+
+    ${q.image ? `
+      <img src="${q.image}" alt="Question ${q.num} diagram"
+        class="mb-5 max-w-full max-h-72 rounded-lg border border-slate-200 dark:border-slate-700 bg-white p-2" />
+    ` : ""}
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+      ${order.map((oIdx) => {
+        const opt = q.options[oIdx];
+        if (opt === undefined) return "";
+        const isSelected = reTempSelection === oIdx;
+        const btnStyle = isSelected
+          ? "border-indigo-600 bg-indigo-50 dark:bg-indigo-500/15 ring-1 ring-indigo-600"
+          : "border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800";
+
+        return `
+          <button onclick="pickTempOption(${oIdx})"
+            class="text-left px-4 py-3 rounded-xl border ${btnStyle} text-sm transition flex items-start gap-2.5">
+            <span class="font-bold text-slate-900 dark:text-white shrink-0">${letters[oIdx]}.</span>
+            <span class="flex-1">
+              ${q.optionImages && q.optionImages[oIdx]
+                ? `<img src="${q.optionImages[oIdx]}" alt="Option ${letters[oIdx]}" class="mt-1 max-h-36 rounded border border-slate-200 dark:border-slate-700 bg-white p-1" />`
+                : opt}
+            </span>
+          </button>
+        `;
+      }).join("")}
+    </div>
+
+    <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+      <button onclick="saveAndNextRealExam()"
+        class="px-6 py-2.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold hover:opacity-90 transition">
+        ${reCurrentIndex < currentRealExam.questions.length - 1 ? "Save & Next" : "Save"}
+      </button>
+      <span class="text-xs text-slate-500 dark:text-slate-400">
+        ${reSavedAnswers[reCurrentIndex] !== undefined ? "Saved ✓" : "Click Save to record your answer"}
+      </span>
+    </div>
+  `;
+}
+
+function submitRealExam() {
+  if (reTempSelection !== null) {
+    reSavedAnswers[reCurrentIndex] = reTempSelection;
+  }
+
+  const total = currentRealExam.questions.length;
+  let score = 0;
+  const wrongQuestions = [];
+  const letters = ["A", "B", "C", "D"];
+
+  currentRealExam.questions.forEach((q, i) => {
+    const userAns = reSavedAnswers[i];
+    if (userAns === q.answer) {
+      score++;
+    } else {
+      wrongQuestions.push({ q, userAns });
     }
   });
 
-  // Show explanation
-  expBox.classList.remove("hidden");
-  expBox.className = isCorrect
-    ? "mt-4 p-3 rounded-lg text-sm bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-100"
-    : "mt-4 p-3 rounded-lg text-sm bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-100";
+  const percent = Math.round((score / total) * 100);
+  reSubmitted = true;
 
-  expBox.innerHTML = `
-    <strong>${isCorrect ? "Correct!" : "Incorrect."}</strong> ${q.explanation}
-    ${q.note ? `<div class="mt-1 text-xs opacity-80"><em>Note: ${q.note}</em></div>` : ""}
+  document.getElementById("re-exam-layout").classList.add("hidden");
+  document.getElementById("re-submit-btn").classList.add("hidden");
+  document.getElementById("re-progress-text").textContent = "Exam Submitted";
+
+  const resultsEl = document.getElementById("re-results-view");
+  resultsEl.classList.remove("hidden");
+
+  resultsEl.innerHTML = `
+    <div class="p-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm mb-6 text-center">
+      <div class="text-sm font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wide">Final Score</div>
+      <div class="text-4xl font-extrabold text-slate-900 dark:text-white mt-2">
+        ${score} / ${total}
+      </div>
+      <div class="text-lg font-semibold ${percent >= 60 ? "text-emerald-600" : "text-rose-500"} mt-1">
+        ${percent}%
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">
+        ${wrongQuestions.length === 0 ? "Perfect score! No incorrect answers." : `Reviewing ${wrongQuestions.length} incorrect / unanswered question(s) below.`}
+      </p>
+    </div>
+
+    <div class="space-y-4">
+      ${wrongQuestions.map(({ q, userAns }) => `
+        <div class="p-5 rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50/40 dark:bg-rose-500/5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wide text-rose-600 dark:text-rose-400">
+              Question ${q.num} • ${q.topic}
+            </span>
+            <span class="text-xs font-medium text-slate-600 dark:text-slate-300">
+              Your answer: <strong>${userAns !== undefined ? letters[userAns] : "Not answered"}</strong>
+              &nbsp;|&nbsp;
+              Correct: <strong class="text-emerald-600 dark:text-emerald-400">${letters[q.answer]}</strong>
+            </span>
+          </div>
+          <p class="text-sm font-medium text-slate-900 dark:text-white mb-2">${q.question}</p>
+          ${q.image ? `<img src="${q.image}" alt="Question ${q.num}" class="mb-2 max-h-48 rounded border border-slate-200 dark:border-slate-700 bg-white p-1" />` : ""}
+          <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed mt-2">
+            <strong>Explanation:</strong> ${q.explanation}
+          </p>
+        </div>
+      `).join("")}
+    </div>
   `;
-
-  updateRealExamStats();
-}
-
-function updateRealExamStats() {
-  const total = currentRealExam.questions.length;
-  const answeredKeys = Object.keys(reAnswered);
-  const correct = answeredKeys.filter(
-    (k) => reAnswered[k] === currentRealExam.questions[k].answer
-  ).length;
-
-  document.getElementById("re-score").textContent = `Score: ${correct} / ${answeredKeys.length}`;
-  document.getElementById("re-progress").textContent = `${answeredKeys.length} of ${total} answered`;
 }
   </script>
 </body>
