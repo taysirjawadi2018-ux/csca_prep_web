@@ -1533,8 +1533,15 @@ function backToRealExamsList() {
   document.getElementById("real-exam-runner").classList.add("hidden");
 }
 function isZh() {
-  return (typeof currentLang !== "undefined" && currentLang === "zh") ||
-         document.documentElement.lang === "zh";
+  if (typeof currentLang !== "undefined" && currentLang === "zh") return true;
+  if (typeof lang !== "undefined" && lang === "zh") return true;
+  if (document.documentElement.lang === "zh") return true;
+  const zhBtn = Array.from(document.querySelectorAll("button"))
+    .find(b => b.textContent.trim().includes("中文"));
+  if (zhBtn && (zhBtn.className.includes("bg-slate-900") || zhBtn.className.includes("bg-indigo") || zhBtn.className.includes("text-white"))) {
+    return true;
+  }
+  return false;
 }
 
 function getExamText(obj, field) {
