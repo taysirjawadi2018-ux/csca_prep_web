@@ -1523,7 +1523,15 @@ function backToRealExamsList() {
   document.getElementById("real-exams-list-panel").classList.remove("hidden");
   document.getElementById("real-exam-runner").classList.add("hidden");
 }
+function isZh() {
+  return (typeof currentLang !== "undefined" && currentLang === "zh") ||
+         document.documentElement.lang === "zh";
+}
 
+function getExamText(obj, field) {
+  if (isZh() && obj[field + "Zh"]) return obj[field + "Zh"];
+  return obj[field];
+}
 function renderRealExamCards() {
   const container = document.getElementById("real-exams-cards");
   if (REAL_EXAMS.length === 0) {
