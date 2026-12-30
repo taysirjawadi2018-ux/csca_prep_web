@@ -1,6 +1,7 @@
 const CSCA_PHYSICS_APRIL_2026 = {
   id: "physics-2026-04-25",
   title: "CSCA Physics Exam — April 25, 2026",
+  titleZh: "CSCA 物理真题 — 2026年4月25日",
   subject: "physics",
   date: "2026-04-25",
   durationMinutes: 60,
@@ -8,362 +9,541 @@ const CSCA_PHYSICS_APRIL_2026 = {
     {
       num: 1,
       topic: "Vectors & Scalars",
+      topicZh: "矢量与标量",
       question: "Which of the following physical quantities is a scalar?",
+      questionZh: "下列物理量中，属于标量的是（ ）。",
       options: ["Displacement", "Acceleration", "Force", "Work"],
+      optionsZh: ["位移", "加速度", "力", "功"],
       answer: 3,
-      explanation: "Work has only magnitude (W = F·d cosθ) and no direction, making it a scalar. Displacement, acceleration, and force are all vectors because they require direction."
+      explanation: "Work has only magnitude (W = F·d cosθ) and no direction, making it a scalar. Displacement, acceleration, and force are all vectors because they require direction.",
+      explanationZh: "功只有大小（W = F·d cosθ）没有方向，是标量。位移、加速度和力都需要方向，都是矢量。"
     },
     {
       num: 2,
       topic: "Gravity & Weight",
+      topicZh: "重力与质量",
       question: "An object's weight on the Moon is about 1/6 of its weight on Earth. If the object has a mass m = 6 kg and g = 10 m/s², its weight on the Moon is:",
+      questionZh: "某物体在月球上的重力约为在地球上的 1/6。若该物体质量 m = 6 kg，g = 10 m/s²，则它在月球上的重力为（ ）。",
       options: ["36 N", "10 N", "60 N", "6 N"],
+      optionsZh: ["36 N", "10 N", "60 N", "6 N"],
       answer: 1,
-      explanation: "Weight on Earth: W_earth = m·g = 6 × 10 = 60 N. Weight on the Moon: W_moon = (1/6) × 60 = 10 N."
+      explanation: "Weight on Earth: W_earth = m·g = 6 × 10 = 60 N. Weight on the Moon: W_moon = (1/6) × 60 = 10 N.",
+      explanationZh: "地球上的重力：W_地 = mg = 6 × 10 = 60 N；月球上的重力：W_月 = (1/6) × 60 = 10 N。"
     },
     {
       num: 3,
       topic: "Hooke's Law",
+      topicZh: "胡克定律",
       question: "A spring has a spring constant k = 50 N/m and an original length of 10 cm. If it is stretched to 14 cm, the magnitude of the pulling force is:",
+      questionZh: "一轻质弹簧的劲度系数 k = 50 N/m，原长为 10 cm。若将其拉长到 14 cm，则拉力大小为（ ）。",
       options: ["6 N", "4 N", "2 N", "8 N"],
+      optionsZh: ["6 N", "4 N", "2 N", "8 N"],
       answer: 2,
-      explanation: "Extension Δx = 14 cm − 10 cm = 4 cm = 0.04 m. By Hooke's law: F = k·Δx = 50 × 0.04 = 2 N."
+      explanation: "Extension Δx = 14 cm − 10 cm = 4 cm = 0.04 m. By Hooke's law: F = k·Δx = 50 × 0.04 = 2 N.",
+      explanationZh: "伸长量 Δx = 14 cm − 10 cm = 4 cm = 0.04 m。由胡克定律得 F = k·Δx = 50 × 0.04 = 2 N。"
     },
     {
       num: 4,
       topic: "Friction",
+      topicZh: "摩擦力",
       question: "An object of mass m = 5 kg is placed on a horizontal surface (μ = 0.2). A horizontal force F = 8 N is used to pull it. The magnitude of the frictional force is: (Take g = 10 m/s²)",
+      questionZh: "质量为 m = 5 kg 的物体放在水平面上（μ = 0.2），用水平力 F = 8 N 拉它，物体受到的摩擦力大小为（ ）（取 g = 10 m/s²）。",
       options: ["8 N", "4 N", "0 N", "10 N"],
+      optionsZh: ["8 N", "4 N", "0 N", "10 N"],
       answer: 0,
-      explanation: "Maximum static friction is f_max = μmg = 0.2 × 5 × 10 = 10 N. Since the applied force (8 N) is less than 10 N, the object stays at rest and static friction balances the pull: f = 8 N."
+      explanation: "Maximum static friction is f_max = μmg = 0.2 × 5 × 10 = 10 N. Since the applied force (8 N) is less than 10 N, the object stays at rest and static friction balances the pull: f = 8 N.",
+      explanationZh: "最大静摩擦力 f_max = μmg = 0.2 × 5 × 10 = 10 N。因为拉力 8 N < 10 N，物体保持静止，静摩擦力与拉力平衡，即 f = 8 N。"
     },
     {
       num: 5,
       topic: "Resultant Force",
+      topicZh: "力的合成",
       question: "Three forces, with magnitudes of 3 N, 4 N, and 5 N, act on the same object. The maximum magnitude of their resultant force is:",
+      questionZh: "大小分别为 3 N、4 N、5 N 的三个力同时作用在同一物体上，它们的合力的最大值为（ ）。",
       options: ["6 N", "12 N", "10 N", "0 N"],
+      optionsZh: ["6 N", "12 N", "10 N", "0 N"],
       answer: 1,
-      explanation: "The maximum resultant occurs when all three forces act in the same direction: F_max = 3 + 4 + 5 = 12 N."
+      explanation: "The maximum resultant occurs when all three forces act in the same direction: F_max = 3 + 4 + 5 = 12 N.",
+      explanationZh: "当三个力方向相同时合力最大：F_max = 3 + 4 + 5 = 12 N。"
     },
     {
       num: 6,
       topic: "Resultant Force",
+      topicZh: "力的合成",
       question: "Two forces of magnitudes 15 N and 5 N act in opposite directions. The magnitude of their resultant force is:",
+      questionZh: "大小分别为 15 N 和 5 N 的两个力沿相反方向作用，它们的合力大小为（ ）。",
       options: ["15 N", "10 N", "5 N", "20 N"],
+      optionsZh: ["15 N", "10 N", "5 N", "20 N"],
       answer: 1,
-      explanation: "For forces acting in opposite directions, subtract their magnitudes: F_res = 15 − 5 = 10 N."
+      explanation: "For forces acting in opposite directions, subtract their magnitudes: F_res = 15 − 5 = 10 N.",
+      explanationZh: "反向共线的两个力合成时大小相减：F_合 = 15 − 5 = 10 N。"
     },
     {
       num: 7,
       topic: "Force Fundamentals",
+      topicZh: "力的三要素",
       question: "The three elements of a force are magnitude, direction, and:",
+      questionZh: "力的三要素是大小、方向和（ ）。",
       options: ["Nature", "Point of application", "Object of action", "Effect"],
+      optionsZh: ["性质", "作用点", "受力物体", "作用效果"],
       answer: 1,
-      explanation: "A force is completely specified by its three elements: magnitude, direction, and point of application."
+      explanation: "A force is completely specified by its three elements: magnitude, direction, and point of application.",
+      explanationZh: "力的三要素是大小、方向和作用点。"
     },
     {
       num: 8,
       topic: "Kinematics",
+      topicZh: "运动学",
       question: "An object starts from rest and accelerates uniformly at a = 3 m/s². Its velocity at the end of 5 s is:",
+      questionZh: "一物体由静止开始以 a = 3 m/s² 的加速度做匀加速直线运动，5 s 末的速度为（ ）。",
       options: ["10 m/s", "5 m/s", "20 m/s", "15 m/s"],
+      optionsZh: ["10 m/s", "5 m/s", "20 m/s", "15 m/s"],
       answer: 3,
-      explanation: "Using v = v₀ + a·t with v₀ = 0: v = 0 + 3 × 5 = 15 m/s."
+      explanation: "Using v = v₀ + a·t with v₀ = 0: v = 0 + 3 × 5 = 15 m/s.",
+      explanationZh: "由 v = v₀ + a·t = 0 + 3 × 5 = 15 m/s。"
     },
     {
       num: 9,
       topic: "Newton's Second Law",
+      topicZh: "牛顿第二定律",
       question: "An object of mass 2 kg is acted upon by a 10 N pulling force on a horizontal surface (μ = 0.2). The acceleration of the object is: (Take g = 10 m/s²)",
+      questionZh: "质量为 2 kg 的物体在水平面上（μ = 0.2）受到 10 N 的水平拉力作用，其加速度大小为（ ）（取 g = 10 m/s²）。",
       options: ["6 m/s²", "3 m/s²", "4 m/s²", "5 m/s²"],
+      optionsZh: ["6 m/s²", "3 m/s²", "4 m/s²", "5 m/s²"],
       answer: 1,
-      explanation: "Friction f = μmg = 0.2 × 2 × 10 = 4 N. Net force F_net = 10 − 4 = 6 N. Acceleration a = F_net / m = 6 / 2 = 3 m/s²."
+      explanation: "Friction f = μmg = 0.2 × 2 × 10 = 4 N. Net force F_net = 10 − 4 = 6 N. Acceleration a = F_net / m = 6 / 2 = 3 m/s².",
+      explanationZh: "摩擦力 f = μmg = 0.2 × 2 × 10 = 4 N，合力 F_合 = 10 − 4 = 6 N，加速度 a = 6 / 2 = 3 m/s²。"
     },
     {
       num: 10,
       topic: "Inclined Planes",
+      topicZh: "斜面运动",
       question: "An object slides down from rest from the top of a smooth inclined plane (angle 30°). The displacement it travels in 2 s is: (Take g = 10 m/s²)",
+      questionZh: "一物体从倾角为 30° 的光滑斜面顶端由静止下滑，2 s 内通过的位移为（ ）（取 g = 10 m/s²）。",
       options: ["10 m", "20 m", "5 m", "15 m"],
+      optionsZh: ["10 m", "20 m", "5 m", "15 m"],
       answer: 0,
-      explanation: "Along a smooth incline, a = g sin30° = 10 × 0.5 = 5 m/s². Displacement s = ½at² = 0.5 × 5 × 2² = 10 m."
+      explanation: "Along a smooth incline, a = g sin30° = 10 × 0.5 = 5 m/s². Displacement s = ½at² = 0.5 × 5 × 2² = 10 m.",
+      explanationZh: "沿光滑斜面的加速度 a = g sin30° = 5 m/s²，位移 s = ½at² = 0.5 × 5 × 2² = 10 m。"
     },
     {
       num: 11,
       topic: "Newton's Second Law",
+      topicZh: "牛顿第二定律",
       question: "Two forces of 9 N and 12 N act on a 3 kg object. The maximum possible acceleration of the object is:",
+      questionZh: "大小分别为 9 N 和 12 N 的两个力作用在质量为 3 kg 的物体上，该物体的最大可能加速度为（ ）。",
       options: ["4 m/s²", "5 m/s²", "6 m/s²", "7 m/s²"],
+      optionsZh: ["4 m/s²", "5 m/s²", "6 m/s²", "7 m/s²"],
       answer: 3,
-      explanation: "Maximum net force is 9 + 12 = 21 N (same direction). So a_max = F_max / m = 21 / 3 = 7 m/s²."
+      explanation: "Maximum net force is 9 + 12 = 21 N (same direction). So a_max = F_max / m = 21 / 3 = 7 m/s².",
+      explanationZh: "两力同向时合力最大：F_max = 9 + 12 = 21 N，最大加速度 a_max = 21 / 3 = 7 m/s²。"
     },
     {
       num: 12,
       topic: "Electrostatics",
+      topicZh: "电荷守恒",
       question: "During the process of two objects being charged by friction, the total amount of charge they possess:",
+      questionZh: "两个物体相互摩擦起电的过程中，它们所带的总电荷量（ ）。",
       options: ["Remains constant", "Increases", "Insufficient conditions to determine", "Decreases"],
+      optionsZh: ["保持不变", "增大", "条件不足无法确定", "减小"],
       answer: 0,
-      explanation: "By the law of conservation of electric charge, electrons are only transferred between the objects—total charge remains constant."
+      explanation: "By the law of conservation of electric charge, electrons are only transferred between the objects—total charge remains constant.",
+      explanationZh: "根据电荷守恒定律，摩擦只是使电子在物体间转移，总电荷量保持不变。"
     },
     {
       num: 13,
       topic: "Circular Motion",
+      topicZh: "圆周运动",
       question: "A particle undergoes uniform circular motion with a linear velocity of v = 4 m/s and a radius of R = 2 m. Its angular velocity is:",
+      questionZh: "一质点做匀速圆周运动，线速度 v = 4 m/s，半径 R = 2 m，则其角速度为（ ）。",
       options: ["2 rad/s", "8 rad/s", "4 rad/s", "1 rad/s"],
+      optionsZh: ["2 rad/s", "8 rad/s", "4 rad/s", "1 rad/s"],
       answer: 0,
-      explanation: "Using v = ωR, we get ω = v / R = 4 / 2 = 2 rad/s."
+      explanation: "Using v = ωR, we get ω = v / R = 4 / 2 = 2 rad/s.",
+      explanationZh: "由 v = ωR 得 ω = v / R = 4 / 2 = 2 rad/s。"
     },
     {
       num: 14,
       topic: "Kinematics",
+      topicZh: "平均速度",
       question: "An object moves from point A to point C along a semicircle of radius 4 m, taking 2 s. The magnitude of its average velocity is:",
+      questionZh: "一物体沿半径为 4 m 的半圆从 A 点运动到 C 点，用时 2 s，则其平均速度大小为（ ）。",
       image: "images/apr26_q14.jpg",
       options: ["4 m/s", "0 m/s", "2 m/s", "8 m/s"],
+      optionsZh: ["4 m/s", "0 m/s", "2 m/s", "8 m/s"],
       answer: 0,
-      explanation: "Average velocity = displacement / time. The displacement from A to C is the diameter: 2R = 8 m. So v_avg = 8 / 2 = 4 m/s."
+      explanation: "Average velocity = displacement / time. The displacement from A to C is the diameter: 2R = 8 m. So v_avg = 8 / 2 = 4 m/s.",
+      explanationZh: "从 A 到 C 的位移等于直径 2R = 8 m，平均速度 v_avg = 8 / 2 = 4 m/s。"
     },
     {
       num: 15,
       topic: "Newton's First Law",
+      topicZh: "牛顿第一定律",
       question: "An object moves with uniform linear motion on a horizontal surface. If the frictional force acting on it is 10 N, the magnitude of the pulling force is:",
+      questionZh: "一物体在水平面上做匀速直线运动，若受到的摩擦力为 10 N，则拉力大小为（ ）。",
       options: ["0 N", "20 N", "10 N", "5 N"],
+      optionsZh: ["0 N", "20 N", "10 N", "5 N"],
       answer: 2,
-      explanation: "Uniform linear motion means acceleration is 0, so the net force is 0. Therefore the pulling force equals the friction: F = 10 N."
+      explanation: "Uniform linear motion means acceleration is 0, so the net force is 0. Therefore the pulling force equals the friction: F = 10 N.",
+      explanationZh: "匀速直线运动合力为零，因此拉力等于摩擦力：F = 10 N。"
     },
     {
       num: 16,
       topic: "Hooke's Law",
+      topicZh: "胡克定律",
       question: "A spring has a length of 12 cm under a 10 N pull, and 14 cm under a 20 N pull. The original length of the spring is:",
+      questionZh: "一轻质弹簧受 10 N 拉力时长度为 12 cm，受 20 N 拉力时长度为 14 cm，则该弹簧的原长为（ ）。",
       options: ["8 cm", "11 cm", "9 cm", "10 cm"],
+      optionsZh: ["8 cm", "11 cm", "9 cm", "10 cm"],
       answer: 3,
-      explanation: "Adding 10 N stretches the spring by 14 − 12 = 2 cm. So the first 10 N also stretched it by 2 cm, giving an original length of 12 − 2 = 10 cm."
+      explanation: "Adding 10 N stretches the spring by 14 − 12 = 2 cm. So the first 10 N also stretched it by 2 cm, giving an original length of 12 − 2 = 10 cm.",
+      explanationZh: "拉力增加 10 N 弹簧伸长 14 − 12 = 2 cm，故受 10 N 拉力时已伸长 2 cm，原长为 12 − 2 = 10 cm。"
     },
     {
       num: 17,
       topic: "Force Fundamentals",
+      topicZh: "力的概念",
       question: "Which of the following statements about force is wrong?",
+      questionZh: "关于力的下列说法中，错误的是（ ）。",
       options: [
         "Force is the reason for an object to change its motion state.",
         "Force is a vector, having both magnitude and direction.",
         "A force can have an exerting object but no receiving object.",
         "Force is the effect of an object on an object."
       ],
+      optionsZh: [
+        "力是改变物体运动状态的原因。",
+        "力是矢量，既有大小又有方向。",
+        "力可以只有施力物体而没有受力物体。",
+        "力是物体对物体的作用。"
+      ],
       answer: 2,
-      explanation: "Forces always arise from an interaction between two objects. You cannot have an exerting object without a receiving object."
+      explanation: "Forces always arise from an interaction between two objects. You cannot have an exerting object without a receiving object.",
+      explanationZh: "力是物体间的相互作用，施力物体和受力物体总是同时存在的。"
     },
     {
       num: 18,
       topic: "Momentum & Impulse",
+      topicZh: "动量与冲量",
       question: "An object of mass 4 kg slides down from rest from the top of an inclined plane (angle 30°). The magnitude of the impulse due to gravity in 3 s is: (Take g = 10 m/s²)",
+      questionZh: "质量为 4 kg 的物体从倾角为 30° 的斜面顶端由静止下滑，3 s 内重力的冲量大小为（ ）（取 g = 10 m/s²）。",
       options: ["60 N·s", "40 N·s", "80 N·s", "120 N·s"],
+      optionsZh: ["60 N·s", "40 N·s", "80 N·s", "120 N·s"],
       answer: 3,
-      explanation: "Impulse due to gravity itself (not just the slope component) is I = m·g·t = 4 × 10 × 3 = 120 N·s."
+      explanation: "Impulse due to gravity itself (not just the slope component) is I = m·g·t = 4 × 10 × 3 = 120 N·s.",
+      explanationZh: "重力的冲量 I = m·g·t = 4 × 10 × 3 = 120 N·s。"
     },
     {
       num: 19,
       topic: "Work & Energy",
+      topicZh: "功的计算",
       question: "A horizontal pulling force of 15 N moves an object 3 m on a rough surface. If friction is 5 N, the work done by the pulling force is:",
+      questionZh: "用 15 N 的水平拉力使物体在粗糙水平面上移动 3 m，已知摩擦力为 5 N，则拉力做的功为（ ）。",
       options: ["45 J", "60 J", "30 J", "15 J"],
+      optionsZh: ["45 J", "60 J", "30 J", "15 J"],
       answer: 0,
-      explanation: "Work done by the pulling force depends only on that force and displacement: W = F·d = 15 × 3 = 45 J."
+      explanation: "Work done by the pulling force depends only on that force and displacement: W = F·d = 15 × 3 = 45 J.",
+      explanationZh: "拉力做的功只与拉力和位移有关：W = F·d = 15 × 3 = 45 J。"
     },
     {
       num: 20,
       topic: "Reference Frames",
+      topicZh: "参考系",
       question: "When sitting in a train moving at a constant speed, the trees outside the window appear to be moving backward. The reference frame chosen is:",
+      questionZh: "坐在匀速行驶的火车里，看到窗外的树木向后退，所选的参考系是（ ）。",
       options: ["The Sun", "The trees", "The ground", "The train"],
+      optionsZh: ["太阳", "树木", "地面", "火车"],
       answer: 3,
-      explanation: "Since the observer perceives themselves as stationary and the trees as moving backward, the reference frame is the train."
+      explanation: "Since the observer perceives themselves as stationary and the trees as moving backward, the reference frame is the train.",
+      explanationZh: "以火车为参考系时，树木相对于火车向后运动。"
     },
     {
       num: 21,
       topic: "Oscillations",
+      topicZh: "简谐运动",
       question: "A spring-mass system takes 0.5 s to complete one full oscillation. The frequency of oscillation is:",
+      questionZh: "一弹簧振子完成一次全振动需要 0.5 s，其振动频率为（ ）。",
       options: ["0.5 Hz", "1 Hz", "4 Hz", "2 Hz"],
+      optionsZh: ["0.5 Hz", "1 Hz", "4 Hz", "2 Hz"],
       answer: 3,
-      explanation: "Frequency f = 1 / T = 1 / 0.5 = 2 Hz."
+      explanation: "Frequency f = 1 / T = 1 / 0.5 = 2 Hz.",
+      explanationZh: "频率 f = 1 / T = 1 / 0.5 = 2 Hz。"
     },
     {
       num: 22,
       topic: "Waves",
+      topicZh: "机械波",
       question: "A sound wave has a frequency of f = 400 Hz and a speed of v = 340 m/s. Its wavelength is:",
+      questionZh: "一列声波的频率 f = 400 Hz，波速 v = 340 m/s，其波长为（ ）。",
       options: ["1.7 m", "3.4 m", "0.85 m", "0.425 m"],
+      optionsZh: ["1.7 m", "3.4 m", "0.85 m", "0.425 m"],
       answer: 2,
-      explanation: "Using v = f·λ, we get λ = v / f = 340 / 400 = 0.85 m."
+      explanation: "Using v = f·λ, we get λ = v / f = 340 / 400 = 0.85 m.",
+      explanationZh: "由 v = f·λ 得 λ = v / f = 340 / 400 = 0.85 m。"
     },
     {
       num: 23,
       topic: "Electrostatics",
+      topicZh: "电荷分配",
       question: "Two identical metal spheres carry charges of +4 C and −6 C. After they are brought into contact and separated, the charge on each sphere is:",
+      questionZh: "两个相同的金属球分别带电 +4 C 和 −6 C，接触后再分开，每个球所带的电荷量为（ ）。",
       options: ["+2 C", "−2 C", "+1 C", "−1 C"],
+      optionsZh: ["+2 C", "−2 C", "+1 C", "−1 C"],
       answer: 3,
       note: "PDF typo fixed: '6 C' in the original PDF is missing the minus sign (−6 C).",
-      explanation: "Total charge Q_total = +4 + (−6) = −2 C. Shared equally between two identical spheres: −2 / 2 = −1 C each."
+      explanation: "Total charge Q_total = +4 + (−6) = −2 C. Shared equally between two identical spheres: −2 / 2 = −1 C each.",
+      explanationZh: "总电荷量 Q_总 = +4 + (−6) = −2 C，两个相同金属球接触后平分电荷量，各带 −1 C。"
     },
     {
       num: 24,
       topic: "Gravity & Weight",
+      topicZh: "重力与质量",
       question: "An object has a mass of m = 11 kg. Its weight is: (Take g = 10 m/s²)",
+      questionZh: "一物体的质量 m = 11 kg，其重力为（ ）（取 g = 10 m/s²）。",
       options: ["110 N", "11 N", "0.11 N", "1.1 N"],
+      optionsZh: ["110 N", "11 N", "0.11 N", "1.1 N"],
       answer: 0,
-      explanation: "Weight W = m·g = 11 × 10 = 110 N."
+      explanation: "Weight W = m·g = 11 × 10 = 110 N.",
+      explanationZh: "W = m·g = 11 × 10 = 110 N。"
     },
     {
       num: 25,
       topic: "Electric Fields",
+      topicZh: "电场线",
       question: "In the electric field diagram, field lines are denser at point b than at point a. Equal positive charges are placed at a and b. The relationship between F_a and F_b is:",
+      questionZh: "在如图所示的电场中，b 点电场线比 a 点密集。在 a、b 两点放置等量正电荷，它们所受电场力 F_a 和 F_b 的关系为（ ）。",
       image: "images/apr26_q25.jpeg",
       options: ["Cannot be determined", "F_a = F_b", "F_a < F_b", "F_a > F_b"],
+      optionsZh: ["无法确定", "F_a = F_b", "F_a < F_b", "F_a > F_b"],
       answer: 2,
-      explanation: "Denser electric field lines mean a stronger field (E_b > E_a). Since F = qE and q is equal, F_a < F_b."
+      explanation: "Denser electric field lines mean a stronger field (E_b > E_a). Since F = qE and q is equal, F_a < F_b.",
+      explanationZh: "电场线越密场强越大，故 E_b > E_a。由 F = qE 可知 F_a < F_b。"
     },
     {
       num: 26,
       topic: "Circuits",
+      topicZh: "并联电阻",
       question: "Resistors of 100 Ω and 200 Ω are connected in parallel. The total resistance is:",
+      questionZh: "阻值为 100 Ω 和 200 Ω 的两个电阻并联，其总电阻为（ ）。",
       options: ["150 Ω", "50 Ω", "300 Ω", "66.7 Ω"],
+      optionsZh: ["150 Ω", "50 Ω", "300 Ω", "66.7 Ω"],
       answer: 3,
-      explanation: "1/R_total = 1/100 + 1/200 = 3/200 → R_total = 200 / 3 ≈ 66.7 Ω."
+      explanation: "1/R_total = 1/100 + 1/200 = 3/200 → R_total = 200 / 3 ≈ 66.7 Ω.",
+      explanationZh: "1/R_总 = 1/100 + 1/200 = 3/200，所以 R_总 = 200/3 ≈ 66.7 Ω。"
     },
     {
       num: 27,
       topic: "Circuits",
+      topicZh: "并联分流",
       question: "Two resistors of R₁ = 6 Ω and R₂ = 4 Ω are connected in parallel across a 12 V supply. The ratio of their currents I₁ : I₂ is:",
+      questionZh: "电阻 R₁ = 6 Ω 和 R₂ = 4 Ω 并联接在 12 V 电源两端，通过它们的电流之比 I₁ : I₂ 为（ ）。",
       options: ["4:6", "2:3", "3:2", "1:1"],
+      optionsZh: ["4:6", "2:3", "3:2", "1:1"],
       answer: 1,
       note: "Note: 4:6 is mathematically equivalent to 2:3, but 2:3 is the simplified standard answer.",
-      explanation: "In parallel, voltage is the same, so I ∝ 1/R. Thus I₁ : I₂ = R₂ : R₁ = 4 : 6 = 2 : 3."
+      explanation: "In parallel, voltage is the same, so I ∝ 1/R. Thus I₁ : I₂ = R₂ : R₁ = 4 : 6 = 2 : 3.",
+      explanationZh: "并联电路电压相等，电流与电阻成反比：I₁ : I₂ = R₂ : R₁ = 4 : 6 = 2 : 3。"
     },
     {
       num: 28,
       topic: "Electric Fields",
+      topicZh: "点电荷场强",
       question: "A point charge Q produces electric field strength E at point A. If the distance from Q to A doubles, the field strength becomes:",
+      questionZh: "点电荷 Q 在 A 点产生的电场强度为 E。若 A 点到 Q 的距离加倍，则该处的电场强度变为（ ）。",
       options: ["E/2", "2E", "E/4", "4E"],
+      optionsZh: ["E/2", "2E", "E/4", "4E"],
       answer: 2,
-      explanation: "E = kQ / r². Doubling r multiplies the denominator by 2² = 4, so E becomes E/4."
+      explanation: "E = kQ / r². Doubling r multiplies the denominator by 2² = 4, so E becomes E/4.",
+      explanationZh: "由 E = kQ / r² 可知，距离加倍后场强变为原来的 1/4，即 E/4。"
     },
     {
       num: 29,
       topic: "Magnetism",
+      topicZh: "磁学单位",
       question: "The SI units of magnetic flux density and magnetic flux are respectively:",
+      questionZh: "磁感应强度和磁通量的国际单位制单位分别是（ ）。",
       options: ["Ampere, Coulomb", "Tesla, Weber", "Newton, Joule", "Volt, Ohm"],
+      optionsZh: ["安培、库仑", "特斯拉、韦伯", "牛顿、焦耳", "伏特、欧姆"],
       answer: 1,
-      explanation: "Magnetic flux density (B) is measured in Tesla (T), and magnetic flux (Φ) is measured in Weber (Wb)."
+      explanation: "Magnetic flux density (B) is measured in Tesla (T), and magnetic flux (Φ) is measured in Weber (Wb).",
+      explanationZh: "磁感应强度的单位是特斯拉（T），磁通量的单位是韦伯（Wb）。"
     },
     {
       num: 30,
       topic: "Optics",
+      topicZh: "光的反射",
       question: "Light travels from air into glass. If the angle of incidence is 45°, the angle of reflection is:",
+      questionZh: "光从空气射入玻璃，若入射角为 45°，则反射角为（ ）。",
       options: ["90°", "60°", "45°", "30°"],
+      optionsZh: ["90°", "60°", "45°", "30°"],
       answer: 2,
-      explanation: "By the law of reflection, the angle of reflection always equals the angle of incidence: 45°."
+      explanation: "By the law of reflection, the angle of reflection always equals the angle of incidence: 45°.",
+      explanationZh: "由光的反射定律可知，反射角等于入射角，即为 45°。"
     },
     {
       num: 31,
       topic: "Circular Motion",
+      topicZh: "同轴转动",
       question: "A (inner) and B (outer) are two points on a rotating ceiling fan. At constant speed, the relationship between linear velocity v and angular velocity ω is:",
+      questionZh: "转动的吊扇上有 A（内侧）和 B（外侧）两点。匀速转动时，两点的线速度 v 与角速度 ω 的关系为（ ）。",
       image: "images/apr26_q31.jpeg",
       options: ["v_A < v_B, ω_A < ω_B", "v_A = v_B, ω_A = ω_B", "v_A < v_B, ω_A = ω_B", "v_A > v_B, ω_A > ω_B"],
+      optionsZh: ["v_A < v_B, ω_A < ω_B", "v_A = v_B, ω_A = ω_B", "v_A < v_B, ω_A = ω_B", "v_A > v_B, ω_A > ω_B"],
       answer: 2,
-      explanation: "Points on the same rigid rotating body share the same angular velocity (ω_A = ω_B). Since v = ωr and r_A < r_B, v_A < v_B."
+      explanation: "Points on the same rigid rotating body share the same angular velocity (ω_A = ω_B). Since v = ωr and r_A < r_B, v_A < v_B.",
+      explanationZh: "同轴转动各点角速度相同（ω_A = ω_B）。由 v = ωr 且 r_A < r_B 得 v_A < v_B。"
     },
     {
       num: 32,
       topic: "Magnetic Force",
+      topicZh: "安培力",
       question: "A wire of length 0.5 m in a magnetic field B = 0.4 T experiences a maximum magnetic force of 0.2 N. The current in the wire is:",
+      questionZh: "长为 0.5 m 的直导线置于 B = 0.4 T 的磁场中，受到的最大安培力为 0.2 N，则导线中的电流为（ ）。",
       options: ["2 A", "0.5 A", "1 A", "4 A"],
+      optionsZh: ["2 A", "0.5 A", "1 A", "4 A"],
       answer: 2,
-      explanation: "Maximum force is F = BIL, so I = F / (B·L) = 0.2 / (0.4 × 0.5) = 0.2 / 0.2 = 1 A."
+      explanation: "Maximum force is F = BIL, so I = F / (B·L) = 0.2 / (0.4 × 0.5) = 0.2 / 0.2 = 1 A.",
+      explanationZh: "由 F = BIL 得 I = F / (B·L) = 0.2 / (0.4 × 0.5) = 1 A。"
     },
     {
       num: 33,
       topic: "Thermodynamics",
+      topicZh: "查理定律",
       question: "A fixed amount of gas is kept at constant volume. Its temperature increases from 27°C to 54°C. The pressure becomes how many times its original value?",
+      questionZh: "一定质量的理想气体保持体积不变，温度从 27°C 升高到 54°C，其压强变为原来的多少倍？（ ）",
       options: ["1.09", "1", "2", "1.5"],
+      optionsZh: ["1.09", "1", "2", "1.5"],
       answer: 0,
-      explanation: "Always convert to Kelvin: T₁ = 27 + 273 = 300 K, T₂ = 54 + 273 = 327 K. At constant volume, P₂/P₁ = T₂/T₁ = 327 / 300 = 1.09."
+      explanation: "Always convert to Kelvin: T₁ = 27 + 273 = 300 K, T₂ = 54 + 273 = 327 K. At constant volume, P₂/P₁ = T₂/T₁ = 327 / 300 = 1.09.",
+      explanationZh: "换算为热力学温度：T₁ = 300 K，T₂ = 327 K。等容变化下 P₂/P₁ = T₂/T₁ = 327/300 = 1.09。"
     },
     {
       num: 34,
       topic: "Electromagnetic Induction",
+      topicZh: "法拉第电磁感应定律",
       question: "A coil has 50 turns. The magnetic flux increases uniformly from 0.2 Wb to 0.6 Wb in 0.1 s. The induced EMF is:",
+      questionZh: "一个 50 匝的线圈在 0.1 s 内磁通量由 0.2 Wb 均匀增加到 0.6 Wb，产生的感应电动势为（ ）。",
       options: ["200 V", "20 V", "100 V", "50 V"],
+      optionsZh: ["200 V", "20 V", "100 V", "50 V"],
       answer: 0,
-      explanation: "By Faraday's law: ε = N·(ΔΦ / Δt) = 50 × (0.6 − 0.2) / 0.1 = 50 × 4 = 200 V."
+      explanation: "By Faraday's law: ε = N·(ΔΦ / Δt) = 50 × (0.6 − 0.2) / 0.1 = 50 × 4 = 200 V.",
+      explanationZh: "由法拉第电磁感应定律得 ε = N·(ΔΦ/Δt) = 50 × (0.6 − 0.2)/0.1 = 200 V。"
     },
     {
       num: 35,
       topic: "Work & Energy",
+      topicZh: "重力势能",
       question: "A small ball of mass 0.2 kg falls freely from a height of 2 m to the ground. The change in its gravitational potential energy is: (Take g = 10 m/s²)",
+      questionZh: "质量为 0.2 kg 的小球从 2 m 高处自由下落到地面，其重力势能的变化量为（ ）（取 g = 10 m/s²）。",
       options: ["0 J", "−4 J", "4 J", "2 J"],
+      optionsZh: ["0 J", "−4 J", "4 J", "2 J"],
       answer: 1,
-      explanation: "Change in GPE = Final − Initial = 0 − mgh = −(0.2 × 10 × 2) = −4 J."
+      explanation: "Change in GPE = Final − Initial = 0 − mgh = −(0.2 × 10 × 2) = −4 J.",
+      explanationZh: "重力势能变化量 = 末势能 − 初势能 = 0 − mgh = −4 J。"
     },
     {
       num: 36,
       topic: "Circuits & Power",
+      topicZh: "焦耳热功率",
       question: "An electric motor has resistance 2 Ω and rated voltage 100 V. Under normal operation, the current is 3 A. The power loss due to heating is:",
+      questionZh: "一电动机线圈电阻为 2 Ω，额定电压为 100 V，正常工作时电流为 3 A，则其发热功率为（ ）。",
       options: ["300 W", "18 W", "200 W", "900 W"],
+      optionsZh: ["300 W", "18 W", "200 W", "900 W"],
       answer: 1,
-      explanation: "An electric motor is not a purely resistive circuit, so heat power loss must be found using P_heat = I²R = 3² × 2 = 18 W."
+      explanation: "An electric motor is not a purely resistive circuit, so heat power loss must be found using P_heat = I²R = 3² × 2 = 18 W.",
+      explanationZh: "电动机为非纯电阻电路，发热功率只能用 P_热 = I²R = 3² × 2 = 18 W 计算。"
     },
     {
       num: 37,
       topic: "Optics",
+      topicZh: "全反射",
       question: "When light travels from an optically denser medium to a rarer medium and the angle of incidence exceeds the critical angle, what occurs?",
+      questionZh: "当光从光密介质射向光疏介质且入射角大于临界角时，会发生（ ）。",
       options: ["Total internal reflection", "Refraction", "Reflection", "Scattering"],
+      optionsZh: ["全反射", "折射", "反射", "散射"],
       answer: 0,
-      explanation: "When light moves from denser to rarer medium at an angle greater than the critical angle, total internal reflection occurs."
+      explanation: "When light moves from denser to rarer medium at an angle greater than the critical angle, total internal reflection occurs.",
+      explanationZh: "光从光密介质射向光疏介质且入射角大于临界角时，会发生全反射现象。"
     },
     {
       num: 38,
       topic: "Electric Fields",
+      topicZh: "电场叠加",
       question: "Two point charges Q_A = +2×10⁻⁹ C and Q_B = −2×10⁻⁹ C in vacuum are 4 cm apart. The electric field magnitude at the midpoint is: (k = 9.0×10⁹ N·m²/C²)",
+      questionZh: "真空中两个相距 4 cm 的点电荷 Q_A = +2×10⁻⁹ C、Q_B = −2×10⁻⁹ C，它们连线中点处的电场强度大小为（ ）（k = 9.0×10⁹ N·m²/C²）。",
       options: ["4.5×10⁴ N/C", "1.8×10⁵ N/C", "0 N/C", "9×10⁴ N/C"],
+      optionsZh: ["4.5×10⁴ N/C", "1.8×10⁵ N/C", "0 N/C", "9×10⁴ N/C"],
       answer: 3,
-      explanation: "Distance to midpoint r = 2 cm = 0.02 m. E_A = k|Q|/r² = (9×10⁹ × 2×10⁻⁹) / 0.02² = 4.5×10⁴ N/C. Both fields point toward Q_B (same direction), so E_net = 2 × 4.5×10⁴ = 9×10⁴ N/C."
+      explanation: "Distance to midpoint r = 2 cm = 0.02 m. E_A = k|Q|/r² = (9×10⁹ × 2×10⁻⁹) / 0.02² = 4.5×10⁴ N/C. Both fields point toward Q_B (same direction), so E_net = 2 × 4.5×10⁴ = 9×10⁴ N/C.",
+      explanationZh: "中点到每个电荷距离 r = 0.02 m，单个电荷产生的场强为 4.5×10⁴ N/C，两者方向相同叠加，合场强为 9×10⁴ N/C。"
     },
     {
       num: 39,
       topic: "Simple Harmonic Motion",
+      topicZh: "简谐运动",
       question: "For a particle undergoing simple harmonic motion, which quantity has its maximum value at the equilibrium position?",
+      questionZh: "做简谐运动的质点在平衡位置时，下列哪个物理量达到最大值？（ ）",
       options: ["Acceleration", "Restoring force", "Velocity", "Displacement"],
+      optionsZh: ["加速度", "回复力", "速度", "位移"],
       answer: 2,
-      explanation: "At equilibrium, displacement, restoring force, and acceleration are all zero, while velocity (and kinetic energy) reaches its maximum."
+      explanation: "At equilibrium, displacement, restoring force, and acceleration are all zero, while velocity (and kinetic energy) reaches its maximum.",
+      explanationZh: "在平衡位置，位移、回复力和加速度均为零，而速度和动能达到最大。"
     },
     {
       num: 40,
       topic: "Work-Energy Theorem",
+      topicZh: "动能定理",
       question: "A 5 kg object starts from rest and slides 2 m down a 30° slope against a 5 N friction force. Its velocity at the bottom is: (g = 10 m/s²)",
+      questionZh: "质量为 5 kg 的物体从倾角 30° 的斜面由静止下滑 2 m，所受摩擦力为 5 N，则到底端时的速度为（ ）（取 g = 10 m/s²）。",
       image: "images/apr26_q40.jpeg",
       options: ["4 m/s", "2√5 m/s", "8 m/s", "5 m/s"],
+      optionsZh: ["4 m/s", "2√5 m/s", "8 m/s", "5 m/s"],
       answer: 0,
-      explanation: "Gravity component along slope = mg sin30° = 25 N. Net force = 25 − 5 = 20 N. Work = 20 × 2 = 40 J = ½mv² = 2.5v² → v² = 16 → v = 4 m/s."
+      explanation: "Gravity component along slope = mg sin30° = 25 N. Net force = 25 − 5 = 20 N. Work = 20 × 2 = 40 J = ½mv² = 2.5v² → v² = 16 → v = 4 m/s.",
+      explanationZh: "沿斜面重力分力为 25 N，合力为 25 − 5 = 20 N，合外力做功 40 J = ½mv²，解得 v = 4 m/s。"
     },
     {
       num: 41,
       topic: "Electric Potential",
+      topicZh: "电势差",
       question: "A charge of +5×10⁻⁶ C is moved from point A to B, and the electric force does 1×10⁻³ J of positive work. The potential difference U_AB is:",
+      questionZh: "将 +5×10⁻⁶ C 的电荷从 A 点移到 B 点，电场力做正功 1×10⁻³ J，则电势差 U_AB 为（ ）。",
       options: ["−200 V", "200 V", "−0.2 V", "0.2 V"],
+      optionsZh: ["−200 V", "200 V", "−0.2 V", "0.2 V"],
       answer: 1,
-      explanation: "Using U_AB = W_AB / q = (1×10⁻³) / (5×10⁻⁶) = 200 V."
+      explanation: "Using U_AB = W_AB / q = (1×10⁻³) / (5×10⁻⁶) = 200 V.",
+      explanationZh: "由 U_AB = W_AB / q = (1×10⁻³) / (5×10⁻⁶) = 200 V。"
     },
     {
       num: 42,
       topic: "Work-Energy Theorem",
+      topicZh: "动能定理",
       question: "An object is moved 10 m by a horizontal force of 20 N against a 5 N friction force. The increase in its kinetic energy is:",
+      questionZh: "物体在 20 N 的水平拉力作用下移动 10 m，受到 5 N 的摩擦力，则其动能增加量为（ ）。",
       options: ["50 J", "200 J", "100 J", "150 J"],
+      optionsZh: ["50 J", "200 J", "100 J", "150 J"],
       answer: 3,
-      explanation: "By the work-energy theorem, ΔKE = W_net = (F − f)·d = (20 − 5) × 10 = 150 J."
+      explanation: "By the work-energy theorem, ΔKE = W_net = (F − f)·d = (20 − 5) × 10 = 150 J.",
+      explanationZh: "由动能定理得 ΔKE = (F − f)·d = (20 − 5) × 10 = 150 J。"
     },
     {
       num: 43,
       topic: "Kinematics",
+      topicZh: "运动学与动能",
       question: "A bullet enters a wooden plank at 600 m/s and exits at 400 m/s. Entering a second identical plank, its final speed will be:",
+      questionZh: "一颗子弹以 600 m/s 射入一块木板，穿出时速度为 400 m/s。若再射入第二块相同的木板，其末速度为（ ）。",
       options: ["0", "100 m/s", "50 m/s", "200 m/s"],
+      optionsZh: ["0", "100 m/s", "50 m/s", "200 m/s"],
       answer: 0,
-      explanation: "In the first plank, Δ(v²) = 400² − 600² = −200,000. Since 400² = 160,000 < 200,000, the bullet runs out of energy and stops inside the second plank (v = 0)."
+      explanation: "In the first plank, Δ(v²) = 400² − 600² = −200,000. Since 400² = 160,000 < 200,000, the bullet runs out of energy and stops inside the second plank (v = 0).",
+      explanationZh: "穿过第一块木板 Δ(v²) = 400² − 600² = −200000。因 400² = 160000 < 200000，子弹会停在第二块木板内，末速度为 0。"
     },
     {
       num: 44,
       topic: "Forces & Springs",
+      topicZh: "弹簧与动力学",
       question: "A small ball falls freely onto an upright lightweight spring until its velocity reaches zero. Which statement is correct?",
+      questionZh: "小球自由下落到竖直放置的轻质弹簧上直至速度为零，下列说法正确的是（ ）。",
       image: "images/apr26_q44.jpeg",
       options: [
         "After contact, the ball decelerates continuously with increasing acceleration until v = 0.",
@@ -371,13 +551,22 @@ const CSCA_PHYSICS_APRIL_2026 = {
         "After contact, the ball first accelerates and then decelerates; velocity increases first, then decreases to zero.",
         "Maximum velocity occurs at maximum compression."
       ],
+      optionsZh: [
+        "接触后，小球一直减速且加速度不断增大直至速度为零。",
+        "最大压缩量处速度和加速度同时为零。",
+        "接触后，小球先加速后减速，速度先增大后减小到零。",
+        "最大速度出现在最大压缩量处。"
+      ],
       answer: 2,
-      explanation: "Initially mg > kx, so the ball continues accelerating downward until mg = kx (maximum speed). After that, kx > mg and it decelerates until v = 0 at maximum compression."
+      explanation: "Initially mg > kx, so the ball continues accelerating downward until mg = kx (maximum speed). After that, kx > mg and it decelerates until v = 0 at maximum compression.",
+      explanationZh: "刚接触时 mg > kx，小球继续向下加速直到 mg = kx（速度最大）；之后 kx > mg，小球减速直至最大压缩处速度为零。"
     },
     {
       num: 45,
       topic: "Work & Energy",
+      topicZh: "功与能",
       question: "A tower crane lifts a material of mass m vertically upward by a height h (with constant upward acceleration a). Which statement is correct?",
+      questionZh: "塔吊将质量为 m 的重物以恒定加速度 a 竖直向上吊起高度 h，下列说法正确的是（ ）。",
       image: "images/apr26_q45.jpeg",
       options: [
         "The work done by the tension in the steel cable is m(a+g)h.",
@@ -385,14 +574,23 @@ const CSCA_PHYSICS_APRIL_2026 = {
         "The work done by the net force is mgh.",
         "The gravitational potential energy decreases by mgh."
       ],
+      optionsZh: [
+        "钢缆拉力对重物做的功为 m(a+g)h。",
+        "重力对重物做的功为 −mah。",
+        "合外力对重物做的功为 mgh。",
+        "重物的重力势能减少 mgh。"
+      ],
       answer: 0,
       note: "PDF omission fixed: original PDF did not explicitly state 'acceleration a' in the prompt.",
-      explanation: "By Newton's 2nd law, T − mg = ma → T = m(a + g). Thus work done by tension is W_T = T·h = m(a + g)h."
+      explanation: "By Newton's 2nd law, T − mg = ma → T = m(a + g). Thus work done by tension is W_T = T·h = m(a + g)h.",
+      explanationZh: "由牛顿第二定律 T − mg = ma 得 T = m(a + g)，拉力做的功 W_T = m(a + g)h。"
     },
     {
       num: 46,
       topic: "Circular Motion",
+      topicZh: "链条传动与同轴转动",
       question: "A bicycle has a front chainwheel (A), rear sprocket (B), and rear wheel (C) of different radii. Which statement about points A, B, and C on their edges is correct?",
+      questionZh: "自行车的大齿轮 (A)、小齿轮 (B) 和后轮 (C) 半径不同。关于它们边缘上 A、B、C 三点的说法正确的是（ ）。",
       image: "images/apr26_q46.jpeg",
       options: [
         "Points B and C have the same linear speed.",
@@ -400,21 +598,34 @@ const CSCA_PHYSICS_APRIL_2026 = {
         "Points A and C have the same linear speed.",
         "Points A and B have the same angular velocity."
       ],
+      optionsZh: [
+        "B、C 两点线速度相等。",
+        "A、B 两点线速度相等。",
+        "A、C 两点线速度相等。",
+        "A、B 两点角速度相等。"
+      ],
       answer: 1,
-      explanation: "A and B are linked by the same chain, so they have the same linear speed (v_A = v_B). B and C share the same axle, so they have the same angular velocity (ω_B = ω_C)."
+      explanation: "A and B are linked by the same chain, so they have the same linear speed (v_A = v_B). B and C share the same axle, so they have the same angular velocity (ω_B = ω_C).",
+      explanationZh: "A、B 通过同一链条传动，线速度相等；B、C 同轴转动，角速度相等。"
     },
     {
       num: 47,
       topic: "Power & Work",
+      topicZh: "恒定功率启动",
       question: "A car accelerates from v₀ to max speed v_m in time t over displacement s, with constant engine power and constant resistance f. The work done by the engine is:",
+      questionZh: "汽车以恒定功率启动，在恒定阻力 f 下经时间 t、位移 s 由 v₀ 加速到最大速度 v_m，发动机做的功为（ ）。",
       options: ["f·v_m·t", "½f·t(v₀ + v_m)", "f·s", "½mv_m² − ½mv₀²"],
+      optionsZh: ["f·v_m·t", "½f·t(v₀ + v_m)", "f·s", "½mv_m² − ½mv₀²"],
       answer: 0,
-      explanation: "At maximum speed v_m, driving force equals resistance (F = f), so constant power is P = f·v_m. Work done in time t is W = P·t = f·v_m·t."
+      explanation: "At maximum speed v_m, driving force equals resistance (F = f), so constant power is P = f·v_m. Work done in time t is W = P·t = f·v_m·t.",
+      explanationZh: "达到最大速度时牵引力等于阻力 F = f，故恒定功率 P = f·v_m，时间 t 内做功 W = P·t = f·v_m·t。"
     },
     {
       num: 48,
       topic: "Curvilinear Motion",
+      topicZh: "曲线运动",
       question: "A smoke particle follows a curved path (Q at a peak curving downward, P at a trough curving upward). Which statement is correct?",
+      questionZh: "一烟尘颗粒沿曲线运动（Q 位于向下弯曲的波峰，P 位于向上弯曲的波谷），下列说法正确的是（ ）。",
       image: "images/apr26_q48.jpeg",
       options: [
         "The velocity of the smoke particle is constant.",
@@ -422,8 +633,15 @@ const CSCA_PHYSICS_APRIL_2026 = {
         "The direction of acceleration at point P may be horizontal to the left.",
         "The direction of the net force at point Q may be vertically downward."
       ],
+      optionsZh: [
+        "烟尘颗粒的速度保持恒定。",
+        "颗粒一定做匀变速曲线运动。",
+        "P 点的加速度方向可能水平向左。",
+        "Q 点的合外力方向可能竖直向下。"
+      ],
       answer: 3,
-      explanation: "In curvilinear motion, net force and acceleration always point toward the concave (inside) side of the curve. At peak Q, the concave side is downward, so net force can point vertically downward."
+      explanation: "In curvilinear motion, net force and acceleration always point toward the concave (inside) side of the curve. At peak Q, the concave side is downward, so net force can point vertically downward.",
+      explanationZh: "曲线运动中合外力和加速度总是指向轨迹弯曲的内侧（凹侧）。Q 点凹侧朝下，故合外力可能竖直向下。"
     }
   ]
 };
