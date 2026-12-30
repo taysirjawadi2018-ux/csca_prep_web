@@ -1,6 +1,7 @@
 const CSCA_PHYSICS_NOV_2026 = {
   id: "physics-nov-2026",
   title: "CSCA Physics Exam — November 2026",
+  titleZh: "CSCA 物理真题 — 2026年11月",
   subject: "physics",
   date: "2026-11",
   durationMinutes: 60,
@@ -8,422 +9,647 @@ const CSCA_PHYSICS_NOV_2026 = {
     {
       num: 1,
       topic: "Scalars & Vectors",
+      topicZh: "标量与矢量",
       question: "In which option are all three quantities vectors? ( )",
+      questionZh: "下列选项中，三个物理量全都是矢量的是（ ）。",
       options: [
         "gravitational force, impulse, magnetic flux density",
         "displacement, distance, potential energy",
         "velocity, temperature, electric field strength",
         "mass, momentum, magnetic flux"
       ],
+      optionsZh: [
+        "万有引力（重力）、冲量、磁感应强度",
+        "位移、路程、势能",
+        "速度、温度、电场强度",
+        "质量、动量、磁通量"
+      ],
       answer: 0,
-      explanation: "Gravitational force, impulse, and magnetic flux density all have both magnitude and direction. Distance, potential energy, temperature, mass, and magnetic flux are scalars."
+      explanation: "Gravitational force, impulse, and magnetic flux density all have both magnitude and direction. Distance, potential energy, temperature, mass, and magnetic flux are scalars.",
+      explanationZh: "重力、冲量和磁感应强度都既有大小又有方向，是矢量。路程、势能、温度、质量和磁通量都是标量。"
     },
     {
       num: 2,
       topic: "Units & Measurements",
+      topicZh: "单位与测量",
       question: "The SI units of mass, energy and magnetic flux density are, in order: ( )",
+      questionZh: "质量、能量和磁感应强度的国际单位制单位依次是（ ）。",
       options: [
         "newton, watt, volt",
         "kilogram, joule, weber",
         "kilogram, joule, tesla",
         "newton, watt, hertz"
       ],
+      optionsZh: [
+        "牛顿、瓦特、伏特",
+        "千克、焦耳、韦伯",
+        "千克、焦耳、特斯拉",
+        "牛顿、瓦特、赫兹"
+      ],
       answer: 2,
-      explanation: "Mass is measured in kilograms (kg), energy in joules (J), and magnetic flux density in tesla (T)."
+      explanation: "Mass is measured in kilograms (kg), energy in joules (J), and magnetic flux density in tesla (T).",
+      explanationZh: "质量的单位是千克（kg），能量的单位是焦耳（J），磁感应强度的单位是特斯拉（T）。"
     },
     {
       num: 3,
       topic: "Forces",
+      topicZh: "力的三要素",
       question: "The three elements of a force are its magnitude, its direction and its: ( )",
+      questionZh: "力的三要素是力的大小、方向和（ ）。",
       options: ["nature", "point of application", "effect", "object it acts on"],
+      optionsZh: ["性质", "作用点", "作用效果", "受力物体"],
       answer: 1,
-      explanation: "A force is completely described by its magnitude, direction, and point of application."
+      explanation: "A force is completely described by its magnitude, direction, and point of application.",
+      explanationZh: "力的三要素包括大小、方向和作用点。"
     },
     {
       num: 4,
       topic: "Gravity & Mass",
+      topicZh: "重力与质量",
       question: "The weight of an apple is closest to: ( )",
+      questionZh: "一个苹果受到的重力最接近于（ ）。",
       options: ["30 N", "0.3 N", "3 N", "any of the above"],
+      optionsZh: ["30 N", "0.3 N", "3 N", "以上皆可"],
       answer: 2,
-      explanation: "A typical apple has a mass of about 0.2–0.3 kg, so its weight W = mg is closest to 3 N (for g = 10 m/s²)."
+      explanation: "A typical apple has a mass of about 0.2–0.3 kg, so its weight W = mg is closest to 3 N (for g = 10 m/s²).",
+      explanationZh: "一个典型苹果的质量约为 0.2–0.3 kg，由 W = mg 可知其重力最接近 3 N（取 g = 10 m/s²）。"
     },
     {
       num: 5,
       topic: "Forces",
+      topicZh: "弹力与弹簧测力计",
       question: "A spring scale lies horizontally. Two horizontal forces of 5 N each pull its two ends in opposite directions. The scale reads: ( )",
+      questionZh: "一弹簧测力计水平放置，两端各受一个大小为 5 N、方向相反的水平拉力，则测力计的示数为（ ）。",
       options: ["0 N", "2.5 N", "5 N", "10 N"],
+      optionsZh: ["0 N", "2.5 N", "5 N", "10 N"],
       answer: 2,
-      explanation: "A spring scale measures the tension inside it. Pulling both ends with 5 N creates a tension of 5 N, so the scale reads 5 N."
+      explanation: "A spring scale measures the tension inside it. Pulling both ends with 5 N creates a tension of 5 N, so the scale reads 5 N.",
+      explanationZh: "弹簧测力计测量的是其内部的弹力（拉力）。两端各用 5 N 的力拉，内部弹力为 5 N，故示数为 5 N。"
     },
     {
       num: 6,
       topic: "Forces",
+      topicZh: "力的合成",
       question: "Two forces F₁ = 6 N and F₂ = 8 N act at right angles to each other. Their resultant has magnitude: ( )",
+      questionZh: "两个相互垂直的力 F₁ = 6 N 和 F₂ = 8 N，它们的合力大小为（ ）。",
       options: ["14 N", "10 N", "8 N", "6 N"],
+      optionsZh: ["14 N", "10 N", "8 N", "6 N"],
       answer: 1,
-      explanation: "By the Pythagorean theorem: F = √(6² + 8²) = √(36 + 64) = 10 N."
+      explanation: "By the Pythagorean theorem: F = √(6² + 8²) = √(36 + 64) = 10 N.",
+      explanationZh: "由勾股定理得 F = √(6² + 8²) = √(36 + 64) = 10 N。"
     },
     {
       num: 7,
       topic: "Friction",
+      topicZh: "摩擦力",
       question: "A 5.0 kg block rests on a rough horizontal floor. The coefficient of friction is μ = 0.1. The maximum static friction on the block is: ( )",
+      questionZh: "质量为 5.0 kg 的木块静止在粗糙水平地面上，动摩擦因数 μ = 0.1，木块受到的最大静摩擦力为（ ）。",
       options: ["0.5 N", "5 N", "50 N", "10 N"],
+      optionsZh: ["0.5 N", "5 N", "50 N", "10 N"],
       answer: 1,
-      explanation: "f_max = μmg = 0.1 × 5.0 × 10 = 5 N."
+      explanation: "f_max = μmg = 0.1 × 5.0 × 10 = 5 N.",
+      explanationZh: "最大静摩擦力 f_max = μmg = 0.1 × 5.0 × 10 = 5 N。"
     },
     {
       num: 8,
       topic: "Forces",
+      topicZh: "受力分析",
       question: "A force F directed at an angle θ above the horizontal pulls a block across a rough horizontal floor, and the block speeds up. How many forces act on the block? ( )",
+      questionZh: "与水平方向成 θ 角斜向上的力 F 拉着木块在粗糙水平地面上加速前进，木块受到几个力的作用？（ ）",
       options: ["1", "2", "3", "4"],
+      optionsZh: ["1", "2", "3", "4"],
       answer: 3,
-      explanation: "Four forces act on the block: gravity (weight), the normal force from the floor, the pulling force F, and kinetic friction."
+      explanation: "Four forces act on the block: gravity (weight), the normal force from the floor, the pulling force F, and kinetic friction.",
+      explanationZh: "木块共受四个力：重力、地面的支持力、拉力 F 和滑动摩擦力。"
     },
     {
       num: 9,
       topic: "Kinematics",
+      topicZh: "位移",
       question: "A small ball slides from the top to the bottom of a fixed quarter-circle track of radius R = 2 m (see figure). The magnitude of its displacement is: ( )",
+      questionZh: "如图所示，一小球从半径 R = 2 m 的固定四分之一圆弧轨道顶端滑到底端，其位移大小为（ ）。",
       image: "images/nov26_q9.jpg",
       options: ["3.14 m", "4 m", "2√2 m", "2 m"],
+      optionsZh: ["3.14 m", "4 m", "2√2 m", "2 m"],
       answer: 2,
-      explanation: "The straight-line displacement connects the two ends of the quarter-circle of radius R = 2 m: d = √(R² + R²) = R√2 = 2√2 m."
+      explanation: "The straight-line displacement connects the two ends of the quarter-circle of radius R = 2 m: d = √(R² + R²) = R√2 = 2√2 m.",
+      explanationZh: "位移是初位置到末位置的直线距离，即 d = √(R² + R²) = R√2 = 2√2 m。"
     },
     {
       num: 10,
       topic: "Kinematics",
+      topicZh: "匀速直线运动",
       question: "For a body in uniform straight-line motion, which statement describes its velocity most completely? ( )",
+      questionZh: "对于做匀速直线运动的物体，下列关于其速度的描述最完整的是（ ）。",
       options: [
         "Neither its magnitude nor its direction changes.",
         "Both its magnitude and direction change.",
         "Its direction does not change.",
         "Its magnitude does not change."
       ],
+      optionsZh: [
+        "大小和方向都不变。",
+        "大小和方向都改变。",
+        "方向不变。",
+        "大小不变。"
+      ],
       answer: 0,
-      explanation: "Uniform straight-line motion means constant velocity—both speed (magnitude) and direction stay unchanged."
+      explanation: "Uniform straight-line motion means constant velocity—both speed (magnitude) and direction stay unchanged.",
+      explanationZh: "匀速直线运动是指速度的大小和方向都保持不变的运动。"
     },
     {
       num: 11,
       topic: "Kinematics",
+      topicZh: "匀速直线运动",
       question: "A car moves uniformly along a straight highway at 80 km/h. How long does it take to cover 40 km? ( )",
+      questionZh: "一辆汽车在平直公路上以 80 km/h 的速度匀速行驶，行驶 40 km 需要多长时间？（ ）",
       options: ["2 h", "0.5 h", "0.2 h", "5 h"],
+      optionsZh: ["2 h", "0.5 h", "0.2 h", "5 h"],
       answer: 1,
-      explanation: "Time t = distance / speed = 40 / 80 = 0.5 h."
+      explanation: "Time t = distance / speed = 40 / 80 = 0.5 h.",
+      explanationZh: "时间 t = 路程 / 速度 = 40 / 80 = 0.5 h。"
     },
     {
       num: 12,
       topic: "Kinematics",
+      topicZh: "匀变速直线运动",
       question: "A body moves with uniform acceleration in a straight line. In two successive equal time intervals its average velocities are v₁ = 40 m/s and v₂ = 60 m/s. Its average velocity over both intervals is: ( )",
+      questionZh: "一物体做匀加速直线运动，在连续两个相等的时间间隔内的平均速度分别为 v₁ = 40 m/s 和 v₂ = 60 m/s，则在这两段总时间内的平均速度为（ ）。",
       options: ["50 m/s", "60 m/s", "48 m/s", "40 m/s"],
+      optionsZh: ["50 m/s", "60 m/s", "48 m/s", "40 m/s"],
       answer: 0,
-      explanation: "Because the two time intervals are equal, the overall average velocity is simply (v₁ + v₂) / 2 = (40 + 60) / 2 = 50 m/s."
+      explanation: "Because the two time intervals are equal, the overall average velocity is simply (v₁ + v₂) / 2 = (40 + 60) / 2 = 50 m/s.",
+      explanationZh: "因两段时间间隔相等，总平均速度等于两段平均速度的平均值：(40 + 60) / 2 = 50 m/s。"
     },
     {
       num: 13,
       topic: "Kinematics",
+      topicZh: "匀加速直线运动",
       question: "Starting from rest, a body accelerates uniformly at 4 m/s². Its displacement after 2 s is: ( )",
+      questionZh: "一物体由静止开始以 4 m/s² 的加速度做匀加速直线运动，2 s 后的位移为（ ）。",
       options: ["16 m", "4 m", "2 m", "8 m"],
+      optionsZh: ["16 m", "4 m", "2 m", "8 m"],
       answer: 3,
-      explanation: "x = ½at² = ½ × 4 × 2² = 8 m."
+      explanation: "x = ½at² = ½ × 4 × 2² = 8 m.",
+      explanationZh: "由 x = ½at² = ½ × 4 × 2² = 8 m。"
     },
     {
       num: 14,
       topic: "Free Fall",
+      topicZh: "自由落体",
       question: "A body falls freely from a height of 120 m. How high above the ground is it 4 s later? ( )",
+      questionZh: "一物体从 120 m 高处自由下落，4 s 后它距地面的高度为（ ）。",
       options: ["10 m", "40 m", "80 m", "20 m"],
+      optionsZh: ["10 m", "40 m", "80 m", "20 m"],
       answer: 1,
-      explanation: "Distance fallen: h_fallen = ½gt² = ½(10)(4²) = 80 m. Height above ground: 120 - 80 = 40 m."
+      explanation: "Distance fallen: h_fallen = ½gt² = ½(10)(4²) = 80 m. Height above ground: 120 - 80 = 40 m.",
+      explanationZh: "下落高度 h_落 = ½gt² = ½(10)(4²) = 80 m，距地面高度 = 120 - 80 = 40 m。"
     },
     {
       num: 15,
       topic: "Circular Motion",
+      topicZh: "圆周运动",
       question: "A body moves uniformly on a circle of radius R with period T. Its linear speed and angular speed are, respectively: ( )",
+      questionZh: "一物体在半径为 R 的圆周上以周期 T 做匀速圆周运动，其线速度和角速度分别为（ ）。",
       options: [
         "πR/T, 2π/T",
         "2π/T, 2πR/T",
         "πR/T, π/T",
         "2πR/T, 2π/T"
       ],
+      optionsZh: [
+        "πR/T, 2π/T",
+        "2π/T, 2πR/T",
+        "πR/T, π/T",
+        "2πR/T, 2π/T"
+      ],
       answer: 3,
-      explanation: "One full circle has circumference 2πR and angle 2π in time T, so v = 2πR/T and ω = 2π/T."
+      explanation: "One full circle has circumference 2πR and angle 2π in time T, so v = 2πR/T and ω = 2π/T.",
+      explanationZh: "转动一周经过的弧长为 2πR、角度为 2π，用时 T，故线速度 v = 2πR/T，角速度 ω = 2π/T。"
     },
     {
       num: 16,
       topic: "Newton's Second Law",
+      topicZh: "牛顿第二定律",
       question: "Two horizontal forces of 12 N and 8 N act at the same time on a 2 kg body. The smallest possible acceleration of the body is: ( )",
+      questionZh: "大小分别为 12 N 和 8 N 的两个水平力同时作用在质量为 2 kg 的物体上，该物体的最小可能加速度为（ ）。",
       options: ["2 m/s²", "6 m/s²", "4 m/s²", "10 m/s²"],
+      optionsZh: ["2 m/s²", "6 m/s²", "4 m/s²", "10 m/s²"],
       answer: 0,
-      explanation: "Minimum net force occurs when they oppose: F_min = 12 - 8 = 4 N. So a_min = F_min / m = 4 / 2 = 2 m/s²."
+      explanation: "Minimum net force occurs when they oppose: F_min = 12 - 8 = 4 N. So a_min = F_min / m = 4 / 2 = 2 m/s².",
+      explanationZh: "两力反向时合力最小：F_min = 12 - 8 = 4 N，最小加速度 a_min = 4 / 2 = 2 m/s²。"
     },
     {
       num: 17,
       topic: "Circular Motion",
+      topicZh: "圆周运动",
       question: "A particle moves uniformly on a circle of radius R = 2 m with linear speed v = 6 m/s. Its angular speed is: ( )",
+      questionZh: "一质点在半径 R = 2 m 的圆周上以线速度 v = 6 m/s 做匀速圆周运动，其角速度为（ ）。",
       options: ["3.14 rad/s", "2 rad/s", "3 rad/s", "6 rad/s"],
+      optionsZh: ["3.14 rad/s", "2 rad/s", "3 rad/s", "6 rad/s"],
       answer: 2,
-      explanation: "ω = v / R = 6 / 2 = 3 rad/s."
+      explanation: "ω = v / R = 6 / 2 = 3 rad/s.",
+      explanationZh: "由 ω = v / R = 6 / 2 = 3 rad/s。"
     },
     {
       num: 18,
       topic: "Work & Energy",
+      topicZh: "功的计算",
       question: "A horizontal force of 100 N pulls a 5 kg body 3 m along a rough horizontal surface. The work done by this force is: ( )",
+      questionZh: "用 100 N 的水平力拉着 5 kg 的物体在粗糙水平面上移动 3 m，该力做的功为（ ）。",
       options: ["15 J", "20 J", "500 J", "300 J"],
+      optionsZh: ["15 J", "20 J", "500 J", "300 J"],
       answer: 3,
-      explanation: "W = F·d = 100 × 3 = 300 J."
+      explanation: "W = F·d = 100 × 3 = 300 J.",
+      explanationZh: "W = F·d = 100 × 3 = 300 J。"
     },
     {
       num: 19,
       topic: "Newton's Second Law",
+      topicZh: "牛顿第二定律",
       question: "A 4 kg body lies on a horizontal surface; the coefficient of kinetic friction is μ = 0.2. A horizontal force F = 12 N pulls it to the right. Its acceleration is: ( )",
+      questionZh: "质量为 4 kg 的物体放在水平面上，动摩擦因数 μ = 0.2。用水平向右的力 F = 12 N 拉它，其加速度为（ ）。",
       options: ["3 m/s²", "2 m/s²", "1 m/s²", "5 m/s²"],
+      optionsZh: ["3 m/s²", "2 m/s²", "1 m/s²", "5 m/s²"],
       answer: 2,
-      explanation: "Friction f = μmg = 0.2 × 4 × 10 = 8 N. Net force = 12 - 8 = 4 N, so a = 4 / 4 = 1 m/s²."
+      explanation: "Friction f = μmg = 0.2 × 4 × 10 = 8 N. Net force = 12 - 8 = 4 N, so a = 4 / 4 = 1 m/s².",
+      explanationZh: "摩擦力 f = μmg = 0.2 × 4 × 10 = 8 N，合力 = 12 - 8 = 4 N，加速度 a = 4 / 4 = 1 m/s²。"
     },
     {
       num: 20,
       topic: "Circular Motion",
+      topicZh: "圆周运动",
       question: "A particle moves uniformly on a circle of radius R = 3 m with period T = 6 s. The distance it travels in t = 3 s is: ( )",
+      questionZh: "一质点在半径 R = 3 m 的圆周上以周期 T = 6 s 做匀速圆周运动，在 t = 3 s 内通过的路程为（ ）。",
       options: ["3 m", "6π m", "3π m", "2π m"],
+      optionsZh: ["3 m", "6π m", "3π m", "2π m"],
       answer: 2,
-      explanation: "In t = 3 s (half a period T = 6 s), it travels half the circumference: s = ½(2πR) = πR = 3π m."
+      explanation: "In t = 3 s (half a period T = 6 s), it travels half the circumference: s = ½(2πR) = πR = 3π m.",
+      explanationZh: "t = 3 s 为半个周期（T = 6 s），质点走过半个圆周：s = πR = 3π m。"
     },
     {
       num: 21,
       topic: "Momentum",
+      topicZh: "动量",
       question: "A 4 kg body slides uniformly on a smooth horizontal surface at v = 2 m/s. Its momentum is: ( )",
+      questionZh: "质量为 4 kg 的物体在光滑水平面上以 v = 2 m/s 匀速滑动，其动量为（ ）。",
       options: ["4 kg·m/s", "8 kg·m/s", "0.5 kg·m/s", "2 kg·m/s"],
+      optionsZh: ["4 kg·m/s", "8 kg·m/s", "0.5 kg·m/s", "2 kg·m/s"],
       answer: 1,
-      explanation: "Momentum p = mv = 4 × 2 = 8 kg·m/s."
+      explanation: "Momentum p = mv = 4 × 2 = 8 kg·m/s.",
+      explanationZh: "动量 p = mv = 4 × 2 = 8 kg·m/s。"
     },
     {
       num: 22,
       topic: "Work & Energy",
+      topicZh: "合外力做功",
       question: "A horizontal force F = 20 N pulls a 5 kg body 10 m along a rough horizontal surface (μ = 0.1). The work done by the net force is: ( )",
+      questionZh: "用水平力 F = 20 N 拉着 5 kg 的物体在粗糙水平面上（μ = 0.1）移动 10 m，合外力做的功为（ ）。",
       options: ["150 J", "50 J", "-50 J", "200 J"],
+      optionsZh: ["150 J", "50 J", "-50 J", "200 J"],
       answer: 0,
-      explanation: "Friction f = μmg = 0.1 × 5 × 10 = 5 N. Net force = 20 - 5 = 15 N. Work done by net force: W_net = 15 × 10 = 150 J."
+      explanation: "Friction f = μmg = 0.1 × 5 × 10 = 5 N. Net force = 20 - 5 = 15 N. Work done by net force: W_net = 15 × 10 = 150 J.",
+      explanationZh: "摩擦力 f = μmg = 5 N，合力 = 20 - 5 = 15 N，合外力做功 W_合 = 15 × 10 = 150 J。"
     },
     {
       num: 23,
       topic: "Work & Energy",
+      topicZh: "重力势能",
       question: "A 0.2 kg ball bounces up from the ground to a height h = 2 m and falls back to the ground. The total change in its gravitational potential energy over the whole process is: ( )",
+      questionZh: "质量为 0.2 kg 的球从地面弹起至 h = 2 m 高处后落回地面，整个过程中其重力势能的总变化量为（ ）。",
       options: ["4 J", "8 J", "0 J", "2 J"],
+      optionsZh: ["4 J", "8 J", "0 J", "2 J"],
       answer: 2,
-      explanation: "Since the ball starts and ends at the ground (Δh = 0), the total change in gravitational potential energy is 0 J."
+      explanation: "Since the ball starts and ends at the ground (Δh = 0), the total change in gravitational potential energy is 0 J.",
+      explanationZh: "球的初末位置都在地面，高度变化 Δh = 0，因此重力势能总变化量为 0 J。"
     },
     {
       num: 24,
       topic: "Simple Harmonic Motion",
+      topicZh: "简谐运动",
       question: "A spring oscillator performs simple harmonic motion. When it passes the same point twice in a row, which quantity is different? ( )",
+      questionZh: "弹簧振子做简谐运动时，连续两次通过同一位置，下列物理量中不同的是（ ）。",
       options: ["displacement", "velocity", "kinetic energy", "acceleration"],
+      optionsZh: ["位移", "速度", "动能", "加速度"],
       answer: 1,
-      explanation: "At the same point, displacement, acceleration, and kinetic energy (speed) are identical, but the oscillator is moving in the opposite direction—so its velocity is different."
+      explanation: "At the same point, displacement, acceleration, and kinetic energy (speed) are identical, but the oscillator is moving in the opposite direction—so its velocity is different.",
+      explanationZh: "同一位置处位移、加速度和动能都相同，但运动方向相反，所以速度不同。"
     },
     {
       num: 25,
       topic: "Waves",
+      topicZh: "机械波",
       question: "A mechanical wave travels in air with wavelength λ = 1.7 m and frequency f = 200 Hz. Its speed is: ( )",
+      questionZh: "一机械波在空气中传播，波长 λ = 1.7 m，频率 f = 200 Hz，其波速为（ ）。",
       options: ["100 m/s", "20 m/s", "340 m/s", "170 m/s"],
+      optionsZh: ["100 m/s", "20 m/s", "340 m/s", "170 m/s"],
       answer: 2,
-      explanation: "v = λf = 1.7 × 200 = 340 m/s."
+      explanation: "v = λf = 1.7 × 200 = 340 m/s.",
+      explanationZh: "v = λf = 1.7 × 200 = 340 m/s。"
     },
     {
       num: 26,
       topic: "Gravity & Mass",
+      topicZh: "重力与质量",
       question: "A body has mass m = 11 kg. Its weight is: ( )",
+      questionZh: "一物体的质量 m = 11 kg，其重力为（ ）。",
       options: ["11 N", "110 N", "1.1 N", "0.11 N"],
+      optionsZh: ["11 N", "110 N", "1.1 N", "0.11 N"],
       answer: 1,
-      explanation: "W = mg = 11 × 10 = 110 N."
+      explanation: "W = mg = 11 × 10 = 110 N.",
+      explanationZh: "W = mg = 11 × 10 = 110 N。"
     },
     {
       num: 27,
       topic: "Electrostatics",
+      topicZh: "电荷守恒",
       question: "When two bodies are charged by rubbing them together, their total charge: ( )",
+      questionZh: "两个物体相互摩擦起电时，它们的总电荷量（ ）。",
       options: [
         "cannot be determined from the given information",
         "increases",
         "stays the same",
         "decreases"
       ],
+      optionsZh: [
+        "根据已知条件无法确定",
+        "增大",
+        "保持不变",
+        "减小"
+      ],
       answer: 2,
-      explanation: "By conservation of electric charge, rubbing simply transfers electrons from one body to the other, so the total charge stays the same."
+      explanation: "By conservation of electric charge, rubbing simply transfers electrons from one body to the other, so the total charge stays the same.",
+      explanationZh: "由电荷守恒定律可知，摩擦只是转移电子，总电荷量保持不变。"
     },
     {
       num: 28,
       topic: "Electrostatics",
+      topicZh: "库仑定律",
       question: "Two point charges in vacuum a distance r apart attract each other with force F. If the charges stay the same and the distance becomes r/3, the force becomes: ( )",
+      questionZh: "真空中相距 r 的两个点电荷相互吸引，引力大小为 F。若电荷量不变而距离变为 r/3，则引力大小变为（ ）。",
       options: ["9F", "3F", "F/9", "F/3"],
+      optionsZh: ["9F", "3F", "F/9", "F/3"],
       answer: 0,
-      explanation: "Coulomb's force is inversely proportional to r². Reducing r by a factor of 3 increases the force by 3² = 9 times, to 9F."
+      explanation: "Coulomb's force is inversely proportional to r². Reducing r by a factor of 3 increases the force by 3² = 9 times, to 9F.",
+      explanationZh: "库仑力与距离平方成反比，距离缩小为原来的 1/3，力增大为原来的 3² = 9 倍，即 9F。"
     },
     {
       num: 29,
       topic: "Electrostatics",
+      topicZh: "电荷分配",
       question: "Conductor A carries charge +4q. An identical neutral conductor B touches A and is then separated from it. The charge on B is: ( )",
+      questionZh: "导体 A 带电荷量 +4q，一个完全相同且不带电的导体 B 与 A 接触后再分开，则 B 带电荷量为（ ）。",
       options: ["2q", "4q", "0", "-2q"],
+      optionsZh: ["2q", "4q", "0", "-2q"],
       answer: 0,
-      explanation: "Identical conductors share total charge equally: (4q + 0) / 2 = 2q on each."
+      explanation: "Identical conductors share total charge equally: (4q + 0) / 2 = 2q on each.",
+      explanationZh: "完全相同的导体接触后平分总电荷量：(4q + 0) / 2 = 2q。"
     },
     {
       num: 30,
       topic: "Electrostatics",
+      topicZh: "点电荷电场",
       question: "A point charge Q = 1.8 × 10⁻⁶ C is in vacuum. The electric field strength at a point P 9 cm from it is (k = 9.0 × 10⁹ N·m²/C²): ( )",
+      questionZh: "真空中有一点电荷 Q = 1.8 × 10⁻⁶ C，距其 9 cm 的 P 点处的电场强度大小为（k = 9.0 × 10⁹ N·m²/C²）（ ）。",
       options: ["1.8 × 10⁶ N/C", "1.8 × 10⁷ N/C", "2 × 10⁷ N/C", "2 × 10⁶ N/C"],
+      optionsZh: ["1.8 × 10⁶ N/C", "1.8 × 10⁷ N/C", "2 × 10⁷ N/C", "2 × 10⁶ N/C"],
       answer: 3,
-      explanation: "r = 0.09 m. E = kQ / r² = (9 × 10⁹ × 1.8 × 10⁻⁶) / (0.09)² = 1.62 × 10⁴ / 8.1 × 10⁻³ = 2 × 10⁶ N/C."
+      explanation: "r = 0.09 m. E = kQ / r² = (9 × 10⁹ × 1.8 × 10⁻⁶) / (0.09)² = 1.62 × 10⁴ / 8.1 × 10⁻³ = 2 × 10⁶ N/C.",
+      explanationZh: "r = 0.09 m，由 E = kQ / r² = (9 × 10⁹ × 1.8 × 10⁻⁶) / (0.09)² = 2 × 10⁶ N/C。"
     },
     {
       num: 31,
       topic: "Electrostatics",
+      topicZh: "电势能",
       question: "A positive point charge of 4.0 × 10⁻⁸ C sits at point P, where the electric potential is 2.0 × 10⁴ V. Its electric potential energy at P is: ( )",
+      questionZh: "电荷量为 4.0 × 10⁻⁸ C 的正点电荷位于电势为 2.0 × 10⁴ V 的 P 点，它在 P 点的电势能为（ ）。",
       options: ["8.0 × 10⁻³ J", "2.0 × 10⁻⁴ J", "8.0 × 10⁻⁴ J", "4.0 × 10⁻⁴ J"],
+      optionsZh: ["8.0 × 10⁻³ J", "2.0 × 10⁻⁴ J", "8.0 × 10⁻⁴ J", "4.0 × 10⁻⁴ J"],
       answer: 2,
-      explanation: "E_p = qV = (4.0 × 10⁻⁸)(2.0 × 10⁴) = 8.0 × 10⁻⁴ J."
+      explanation: "E_p = qV = (4.0 × 10⁻⁸)(2.0 × 10⁴) = 8.0 × 10⁻⁴ J.",
+      explanationZh: "E_p = qV = (4.0 × 10⁻⁸)(2.0 × 10⁴) = 8.0 × 10⁻⁴ J。"
     },
     {
       num: 32,
       topic: "Circuits",
+      topicZh: "电功率",
       question: "A bulb with resistance 6 Ω is connected to a 12 V supply. The power of the bulb is: ( )",
+      questionZh: "电阻为 6 Ω 的灯泡接在 12 V 电源两端，该灯泡的电功率为（ ）。",
       options: ["36 W", "24 W", "2 W", "144 W"],
+      optionsZh: ["36 W", "24 W", "2 W", "144 W"],
       answer: 1,
-      explanation: "P = U² / R = 12² / 6 = 144 / 6 = 24 W."
+      explanation: "P = U² / R = 12² / 6 = 144 / 6 = 24 W.",
+      explanationZh: "P = U² / R = 12² / 6 = 24 W。"
     },
     {
       num: 33,
       topic: "Circuits",
+      topicZh: "并联分流",
       question: "Resistors R₁ = 8 Ω and R₂ = 12 Ω are connected in parallel to a voltage U = 24 V. The ratio of the currents I₁ : I₂ is: ( )",
+      questionZh: "电阻 R₁ = 8 Ω 和 R₂ = 12 Ω 并联接在 U = 24 V 的电源上，电流之比 I₁ : I₂ 为（ ）。",
       options: ["3:2", "2:3", "1:1", "1:2"],
+      optionsZh: ["3:2", "2:3", "1:1", "1:2"],
       answer: 0,
-      explanation: "In parallel, voltage is the same, so I₁ : I₂ = R₂ : R₁ = 12 : 8 = 3:2."
+      explanation: "In parallel, voltage is the same, so I₁ : I₂ = R₂ : R₁ = 12 : 8 = 3:2.",
+      explanationZh: "并联电路电压相等，电流与电阻成反比：I₁ : I₂ = R₂ : R₁ = 12 : 8 = 3:2。"
     },
     {
       num: 34,
       topic: "Magnetism",
+      topicZh: "磁感应强度",
       question: "A straight wire of length L carrying current I is perpendicular to the field lines of a uniform magnetic field. The Ampère force on it is F. The magnetic flux density is: ( )",
+      questionZh: "长为 L、通有电流 I 的直导线垂直置于匀强磁场中，受到的安培力为 F，则磁感应强度为（ ）。",
       options: ["F / (IL)", "IF / L", "FL / I", "IL / F"],
+      optionsZh: ["F / (IL)", "IF / L", "FL / I", "IL / F"],
       answer: 0,
-      explanation: "From F = BIL, magnetic flux density is B = F / (IL)."
+      explanation: "From F = BIL, magnetic flux density is B = F / (IL).",
+      explanationZh: "由 F = BIL 得 B = F / (IL)。"
     },
     {
       num: 35,
       topic: "Magnetism",
+      topicZh: "磁通量",
       question: "A coil of area 0.1 m² is placed with its plane perpendicular to a uniform magnetic field of 0.02 T. The magnetic flux through the coil is: ( )",
+      questionZh: "面积为 0.1 m² 的线圈平面垂直于 0.02 T 的匀强磁场放置，穿过线圈的磁通量为（ ）。",
       options: ["0.02 Wb", "0.2 Wb", "0.002 Wb", "2 Wb"],
+      optionsZh: ["0.02 Wb", "0.2 Wb", "0.002 Wb", "2 Wb"],
       answer: 2,
-      explanation: "Φ = B·S = 0.02 × 0.1 = 0.002 Wb."
+      explanation: "Φ = B·S = 0.02 × 0.1 = 0.002 Wb.",
+      explanationZh: "Φ = B·S = 0.02 × 0.1 = 0.002 Wb。"
     },
     {
       num: 36,
       topic: "Circuits",
+      topicZh: "焦耳热功率",
       question: "An electric motor has a winding resistance of 2 Ω and a rated voltage of 100 V. In normal operation the current is 3 A. The power lost as heat is: ( )",
+      questionZh: "一电动机绕组电阻为 2 Ω，额定电压 100 V，正常工作时电流为 3 A，则其发热功率为（ ）。",
       options: ["900 W", "300 W", "200 W", "18 W"],
+      optionsZh: ["900 W", "300 W", "200 W", "18 W"],
       answer: 3,
-      explanation: "Heat power loss is P_heat = I²R = 3² × 2 = 18 W."
+      explanation: "Heat power loss is P_heat = I²R = 3² × 2 = 18 W.",
+      explanationZh: "发热功率 P_热 = I²R = 3² × 2 = 18 W。"
     },
     {
       num: 37,
       topic: "Thermodynamics",
+      topicZh: "理想气体状态方程",
       question: "The volume of a fixed amount of ideal gas becomes 1/2 of its original value and its absolute temperature becomes 1/3 of its original value. Its pressure changes from P₀ to P. Then: ( )",
+      questionZh: "一定质量的理想气体体积变为原来的 1/2，热力学温度变为原来的 1/3，压强由 P₀ 变为 P，则（ ）。",
       options: ["P₀ = (1/3)P", "P₀ = (1/2)P", "P₀ = (2/3)P", "P₀ = (3/2)P"],
+      optionsZh: ["P₀ = (1/3)P", "P₀ = (1/2)P", "P₀ = (2/3)P", "P₀ = (3/2)P"],
       answer: 3,
-      explanation: "From P₀V₀/T₀ = PV/T: P₀ = P · (V/V₀) · (T₀/T) = P · (1/2) · 3 = (3/2)P."
+      explanation: "From P₀V₀/T₀ = PV/T: P₀ = P · (V/V₀) · (T₀/T) = P · (1/2) · 3 = (3/2)P.",
+      explanationZh: "由 P₀V₀/T₀ = PV/T 得 P₀ = P · (1/2) · 3 = (3/2)P。"
     },
     {
       num: 38,
       topic: "Optics",
+      topicZh: "光的折射与反射",
       question: "A light ray passes from air into a medium. The angle between the incident ray and the reflected ray is 120°, and the angle of refraction is 45°. The refractive index of the medium is: ( )",
+      questionZh: "一束光从空气射入某介质，入射光线与反射光线的夹角为 120°，折射角为 45°，则该介质的折射率为（ ）。",
       options: ["√(2/3)", "√2", "√(3/2)", "√3"],
+      optionsZh: ["√(2/3)", "√2", "√(3/2)", "√3"],
       answer: 2,
-      explanation: "Angle of incidence i = 120° / 2 = 60°. By Snell's Law: n = sin(60°) / sin(45°) = (√3/2) / (√2/2) = √(3/2)."
+      explanation: "Angle of incidence i = 120° / 2 = 60°. By Snell's Law: n = sin(60°) / sin(45°) = (√3/2) / (√2/2) = √(3/2).",
+      explanationZh: "入射角 i = 120° / 2 = 60°，由折射定律 n = sin(60°) / sin(45°) = √(3/2)。"
     },
     {
       num: 39,
       topic: "Friction",
+      topicZh: "静摩擦力",
       question: "A horizontal force F = 500 N presses a 2 kg block against a rough vertical wall (μ = 0.1), and the block stays at rest. The friction force on the block is: ( )",
+      questionZh: "用水平力 F = 500 N 将质量为 2 kg 的木块压在粗糙竖直墙面上（μ = 0.1），木块保持静止，则木块受到的摩擦力大小为（ ）。",
       image: "images/nov26_q39.jpg",
       options: ["30 N", "50 N", "20 N", "500 N"],
+      optionsZh: ["30 N", "50 N", "20 N", "500 N"],
       answer: 2,
-      explanation: "Since the block is at rest, vertical static friction balances its weight: f = mg = 2 × 10 = 20 N (less than max friction μF = 50 N)."
+      explanation: "Since the block is at rest, vertical static friction balances its weight: f = mg = 2 × 10 = 20 N (less than max friction μF = 50 N).",
+      explanationZh: "木块静止，竖直方向静摩擦力与重力平衡：f = mg = 2 × 10 = 20 N（小于最大静摩擦力 50 N）。"
     },
     {
       num: 40,
       topic: "Conservation of Momentum",
+      topicZh: "动量守恒与能量损失",
       question: "A 0.2 kg ball moving at 8 m/s hits an identical ball at rest, and the two balls move on together. The kinetic energy lost in the collision is: ( )",
+      questionZh: "质量为 0.2 kg 的球以 8 m/s 的速度撞上另一完全相同的静止球并一起运动，碰撞中损失的动能为（ ）。",
       options: ["6.4 J", "9.6 J", "1.6 J", "3.2 J"],
+      optionsZh: ["6.4 J", "9.6 J", "1.6 J", "3.2 J"],
       answer: 3,
-      explanation: "By momentum conservation: 0.2(8) = 0.4v' → v' = 4 m/s. Initial KE = ½(0.2)(8²) = 6.4 J. Final KE = ½(0.4)(4²) = 3.2 J. Loss = 6.4 - 3.2 = 3.2 J."
+      explanation: "By momentum conservation: 0.2(8) = 0.4v' → v' = 4 m/s. Initial KE = ½(0.2)(8²) = 6.4 J. Final KE = ½(0.4)(4²) = 3.2 J. Loss = 6.4 - 3.2 = 3.2 J.",
+      explanationZh: "由动量守恒得碰后共同速度 v' = 4 m/s。初动能 6.4 J，末动能 3.2 J，损失动能为 3.2 J。"
     },
     {
       num: 41,
       topic: "Electrostatics",
+      topicZh: "电场强度定义",
       question: "A point charge A of charge Q is in vacuum. A small test charge q (q ≪ Q) placed at point P, a distance r from A, experiences a force F from A. The field strength at P is: ( )",
+      questionZh: "真空中一点电荷 A 带电 Q，在距其 r 的 P 点放一试探电荷 q（q ≪ Q），q 受到的电场力为 F，则 P 点的电场强度为（ ）。",
       options: ["F / Q", "kq / r²", "F / q", "0"],
+      optionsZh: ["F / Q", "kq / r²", "F / q", "0"],
       answer: 2,
-      explanation: "By definition, electric field strength is force per unit test charge: E = F / q."
+      explanation: "By definition, electric field strength is force per unit test charge: E = F / q.",
+      explanationZh: "根据电场强度的定义式，E = F / q。"
     },
     {
       num: 42,
       topic: "Electrostatics",
+      topicZh: "电势差",
       question: "In vacuum, a point charge q = -3 × 10⁻⁶ C is moved from point A to point B in an electric field, and the field does 6 × 10⁻⁴ J of positive work. The potential difference U_AB is: ( )",
+      questionZh: "真空中将点电荷 q = -3 × 10⁻⁶ C 从 A 点移到 B 点，电场力做正功 6 × 10⁻⁴ J，则电势差 U_AB 为（ ）。",
       options: ["-50 V", "-200 V", "200 V", "50 V"],
+      optionsZh: ["-50 V", "-200 V", "200 V", "50 V"],
       answer: 1,
-      explanation: "U_AB = W_AB / q = (6 × 10⁻⁴) / (-3 × 10⁻⁶) = -200 V."
+      explanation: "U_AB = W_AB / q = (6 × 10⁻⁴) / (-3 × 10⁻⁶) = -200 V.",
+      explanationZh: "U_AB = W_AB / q = (6 × 10⁻⁴) / (-3 × 10⁻⁶) = -200 V。"
     },
     {
       num: 43,
       topic: "Electrostatics",
+      topicZh: "库仑定律",
       question: "Two identical small metal balls in vacuum are a distance r apart. Ball A carries +8q and ball B carries -2q. They are touched together and then placed r/2 apart. The new Coulomb force is how many times the original one? ( )",
+      questionZh: "真空中两个相同的金属小球相距 r，分别带电 +8q 和 -2q。接触后再相距 r/2 放置，新的库仑力是原来的多少倍？（ ）",
       options: ["16/9", "9/4", "4/9", "9/16"],
+      optionsZh: ["16/9", "9/4", "4/9", "9/16"],
       answer: 1,
-      explanation: "Original force F₁ ∝ |8q × -2q| / r² = 16q² / r². After touching, each has (+8q - 2q)/2 = +3q. At r/2: F₂ ∝ (3q)² / (r/2)² = 36q² / r². Ratio F₂ / F₁ = 36 / 16 = 9/4."
+      explanation: "Original force F₁ ∝ |8q × -2q| / r² = 16q² / r². After touching, each has (+8q - 2q)/2 = +3q. At r/2: F₂ ∝ (3q)² / (r/2)² = 36q² / r². Ratio F₂ / F₁ = 36 / 16 = 9/4.",
+      explanationZh: "原来 F₁ ∝ 16q²/r²。接触平分后各带 +3q，在 r/2 处 F₂ ∝ 36q²/r²，比值 F₂/F₁ = 36/16 = 9/4。"
     },
     {
       num: 44,
       topic: "Electrostatics & Projectile Motion",
+      topicZh: "电场中的运动",
       question: "In a uniform electric field pointing horizontally to the right, an oil drop of mass m and charge +q leaves point A vertically upward with speed v. At its highest point B its speed is again v. The horizontal displacement from A to B is: ( )",
+      questionZh: "水平向右的匀强电场中，质量 m、带电 +q 的油滴从 A 点以速度 v 竖直向上抛出，到达最高点 B 时速度大小仍为 v，则从 A 到 B 的水平位移为（ ）。",
       image: "images/nov26_q44.jpg",
       options: ["v² / (2g)", "2v² / g", "v² / g", "v² / (4g)"],
+      optionsZh: ["v² / (2g)", "2v² / g", "v² / g", "v² / (4g)"],
       answer: 0,
-      explanation: "Time to reach highest point: t = v / g. Since its horizontal speed at B is v, its average horizontal speed is v / 2. Horizontal displacement: x = (v/2) · t = v² / (2g)."
+      explanation: "Time to reach highest point: t = v / g. Since its horizontal speed at B is v, its average horizontal speed is v / 2. Horizontal displacement: x = (v/2) · t = v² / (2g).",
+      explanationZh: "到达最高点时间 t = v / g，水平方向末速度为 v，平均水平速度为 v/2，故水平位移 x = (v/2) · t = v² / (2g)。"
     },
     {
       num: 45,
       topic: "Electrostatics & Equilibrium",
+      topicZh: "电场中的平衡",
       question: "A small ball A of mass 0.3 g and charge q = +1.7 × 10⁻⁷ C hangs on a thread in a horizontal uniform electric field. In equilibrium the thread makes 30° with the vertical (take √3 = 1.7). The field strength is: ( )",
+      questionZh: "质量为 0.3 g、带电 q = +1.7 × 10⁻⁷ C 的小球 A 用细线悬挂在水平匀强电场中，平衡时细线与竖直方向成 30° 角（取 √3 = 1.7），则场强大小为（ ）。",
       image: "images/nov26_q45.jpg",
       options: ["1.0 × 10⁵ N/C", "1.0 × 10⁴ N/C", "3.0 × 10⁵ N/C", "3.0 × 10⁴ N/C"],
+      optionsZh: ["1.0 × 10⁵ N/C", "1.0 × 10⁴ N/C", "3.0 × 10⁵ N/C", "3.0 × 10⁴ N/C"],
       answer: 1,
-      explanation: "qE = mg tan(30°) = (0.3 × 10⁻³)(10)(1 / 1.7) = 3 × 10⁻³ / 1.7. So E = (3 × 10⁻³) / (1.7 × 1.7 × 10⁻⁷) ≈ 1.0 × 10⁴ N/C."
+      explanation: "qE = mg tan(30°) = (0.3 × 10⁻³)(10)(1 / 1.7) = 3 × 10⁻³ / 1.7. So E = (3 × 10⁻³) / (1.7 × 1.7 × 10⁻⁷) ≈ 1.0 × 10⁴ N/C.",
+      explanationZh: "由平衡条件 qE = mg tan(30°) 得 E = (0.3 × 10⁻³ × 10) / (1.7 × 1.7 × 10⁻⁷) ≈ 1.0 × 10⁴ N/C。"
     },
     {
       num: 46,
       topic: "Work & Energy",
+      topicZh: "动能定理",
       question: "A small body of mass m is thrown straight up with speed v₀. A constant air resistance f acts on it both going up and coming down. Its speed when it returns to the launch point is: ( )",
+      questionZh: "质量为 m 的物体以速度 v₀ 竖直上抛，上升和下降过程中均受恒定空气阻力 f 作用，其返回抛出点时的速度大小为（ ）。",
       options: [
         "2v₀ √((mg - f)/(mg + f))",
         "v₀ √((mg - f)/(mg + f))",
         "(v₀/2) √((mg - f)/(mg + f))",
         "v₀ √((mg - 2f)/(mg + 2f))"
       ],
+      optionsZh: [
+        "2v₀ √((mg - f)/(mg + f))",
+        "v₀ √((mg - f)/(mg + f))",
+        "(v₀/2) √((mg - f)/(mg + f))",
+        "v₀ √((mg - 2f)/(mg + 2f))"
+      ],
       answer: 1,
-      explanation: "Going up: ½mv₀² = (mg + f)h. Coming down: ½mv² = (mg - f)h. Dividing the two gives v²/v₀² = (mg - f)/(mg + f), so v = v₀ √((mg - f)/(mg + f))."
+      explanation: "Going up: ½mv₀² = (mg + f)h. Coming down: ½mv² = (mg - f)h. Dividing the two gives v²/v₀² = (mg - f)/(mg + f), so v = v₀ √((mg - f)/(mg + f)).",
+      explanationZh: "上升阶段：½mv₀² = (mg + f)h；下降阶段：½mv² = (mg - f)h。两式相除得 v = v₀ √((mg - f)/(mg + f))。"
     },
     {
       num: 47,
       topic: "Electrostatics & Kinematics",
+      topicZh: "动量守恒与加速度",
       question: "Two positively charged particles are released from rest on a smooth insulating horizontal surface. At any later moment, how are the ratio of their accelerations and the ratio of their speeds related? ( )",
+      questionZh: "两个带正电的粒子在光滑绝缘水平面上由静止释放，在此后的任意时刻，它们的加速度之比与速度之比的关系是（ ）。",
       options: [
         "The ratio of accelerations changes with time",
         "a₁ / a₂ = v₁ / v₂",
         "The ratio of speeds gradually increases",
         "a₁ / a₂ > v₁ / v₂"
       ],
+      optionsZh: [
+        "加速度之比随时间变化",
+        "a₁ / a₂ = v₁ / v₂",
+        "速度之比逐渐增大",
+        "a₁ / a₂ > v₁ / v₂"
+      ],
       answer: 1,
-      explanation: "By Newton's Third Law they always experience equal and opposite forces F, so a₁/a₂ = m₂/m₁ is constant. By momentum conservation m₁v₁ = m₂v₂, so v₁/v₂ = m₂/m₁ = a₁/a₂."
+      explanation: "By Newton's Third Law they always experience equal and opposite forces F, so a₁/a₂ = m₂/m₁ is constant. By momentum conservation m₁v₁ = m₂v₂, so v₁/v₂ = m₂/m₁ = a₁/a₂.",
+      explanationZh: "由牛顿第三定律，任意时刻两粒子受力等大反向，故 a₁/a₂ = m₂/m₁；由动量守恒 m₁v₁ = m₂v₂ 得 v₁/v₂ = m₂/m₁，所以 a₁/a₂ = v₁/v₂。"
     },
     {
       num: 48,
       topic: "Electrostatics & Equilibrium",
+      topicZh: "共点力平衡与库仑力",
       question: "Metal ball B (charge Q₂) hangs from O on an insulating thread. Metal ball A (like charge Q₁) sits on an insulating stand. In equilibrium, A and B are at the same height, distance r apart, and the thread makes angle θ with the vertical. The tension in the thread is: ( )",
+      questionZh: "带电 Q₂ 的金属球 B 用绝缘细线悬挂于 O 点，带同种电荷 Q₁ 的金属球 A 固定在绝缘支架上。平衡时 A、B 等高且相距 r，细线与竖直方向成 θ 角，则细线的拉力大小为（ ）。",
       image: "images/nov26_q48.jpg",
       options: [
         "kQ₁Q₂ / (r² sin θ)",
@@ -431,8 +657,15 @@ const CSCA_PHYSICS_NOV_2026 = {
         "kQ₁Q₂ sin θ / r²",
         "4kQ₁Q₂ / (r² sin θ)"
       ],
+      optionsZh: [
+        "kQ₁Q₂ / (r² sin θ)",
+        "4kQ₁Q₂ sin θ / r²",
+        "kQ₁Q₂ sin θ / r²",
+        "4kQ₁Q₂ / (r² sin θ)"
+      ],
       answer: 0,
-      explanation: "Balancing horizontal forces on B: T sin θ = F_Coulomb = kQ₁Q₂ / r², so T = kQ₁Q₂ / (r² sin θ)."
+      explanation: "Balancing horizontal forces on B: T sin θ = F_Coulomb = kQ₁Q₂ / r², so T = kQ₁Q₂ / (r² sin θ).",
+      explanationZh: "对 B 球水平方向受力平衡：T sin θ = kQ₁Q₂ / r²，解得 T = kQ₁Q₂ / (r² sin θ)。"
     }
   ]
 };
