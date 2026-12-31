@@ -13,6 +13,7 @@
   <script src="physics_nov_2026.js"></script>
   <script src="physics_mock_1.js"></script>
   <script src="physics_dec_2026.js"></script>
+  <script src="physics_mock_2.js"></script>
   <!-- Google Fonts: Inter & Noto Sans SC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -546,11 +547,60 @@
           exp: { zh: '“据相关研究表明”是规范、客观、严谨的学术引用表达。' }
         }
       ] };
-      if (typeof PHYSICS_MOCK_1 !== "undefined") {
-          QUESTION_BANK.physics = PHYSICS_MOCK_1;}
-   
-    
+      const PHYSICS_MOCK_TESTS = [
+  typeof PHYSICS_MOCK_1 !== "undefined" ? { id: "pm1", title: "Mock Test 1", titleZh: "模拟测试 1", questions: PHYSICS_MOCK_1 } : null,
+  typeof PHYSICS_MOCK_2 !== "undefined" ? { id: "pm2", title: "Mock Test 2", titleZh: "模拟测试 2", questions: PHYSICS_MOCK_2 } : null,
+  typeof PHYSICS_MOCK_3 !== "undefined" ? { id: "pm3", title: "Mock Test 3", titleZh: "模拟测试 3", questions: PHYSICS_MOCK_3 } : null,
+  typeof PHYSICS_MOCK_4 !== "undefined" ? { id: "pm4", title: "Mock Test 4", titleZh: "模拟测试 4", questions: PHYSICS_MOCK_4 } : null,
+].filter(Boolean);
 
+if (PHYSICS_MOCK_TESTS.length > 0) {
+  QUESTION_BANK.physics = PHYSICS_MOCK_TESTS[0].questions;
+}
+function openPhysicsMockPicker() {
+  let existing = document.getElementById("physicsMockModal");
+  if (existing) existing.remove();
+
+  const zh = typeof isZh === "function" && isZh();
+  const modal = document.createElement("div");
+  modal.id = "physicsMockModal";
+  modal.className = "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4";
+  modal.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl w-full max-w-md p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+          ${zh ? "选择物理模拟测试" : "Choose Physics Mock Test"}
+        </h3>
+        <button onclick="document.getElementById('physicsMockModal').remove()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div class="space-y-3">
+        ${PHYSICS_MOCK_TESTS.map((m, i) => `
+          <button onclick="startSpecificPhysicsMock(${i})"
+            class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-slate-800 transition text-left">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white">${zh ? m.titleZh : m.title}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">${m.questions.length} ${zh ? "题 · 60 分钟" : "MCQs · 60 min"}</div>
+            </div>
+            <span class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">${zh ? "开始 →" : "Start →"}</span>
+          </button>
+        `).join("")}
+      </div>
+    </div>
+  `;
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.remove();
+  });
+  document.body.appendChild(modal);
+}
+
+function startSpecificPhysicsMock(index) {
+  const chosen = PHYSICS_MOCK_TESTS[index];
+  if (!chosen) return;
+  QUESTION_BANK.physics = chosen.questions;
+  const modal = document.getElementById("physicsMockModal");
+  if (modal) modal.remove();
+  startQuiz('physics', 'mock');
+}
     // =========================================================
     // 3. APP STATE & LOCALSTORAGE
     // =========================================================
@@ -1013,9 +1063,7 @@ if (currentRealExam && !document.getElementById("real-exam-runner").classList.co
                 <h3 class="font-bold text-slate-900 dark:text-white">${s.name}</h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Official: ${s.mcqs} MCQs · ${s.minutes} min · Pace: ${s.secPerQ}s per question</p>
               </div>
-              <button onclick="startQuiz('${s.id}', '${mode}')" class="w-full py-2.5 rounded-xl text-sm font-semibold ${isMock ? 'bg-navy-900 dark:bg-indigo-600 text-white' : 'bg-emerald-600 text-white'} hover:opacity-90 transition-smooth">
-                ${isMock ? `Launch Timed Mock (${formatTime(Math.round(QUESTION_BANK[s.id].length * s.secPerQ))})` : 'Start Study Session'}
-              </button>
+                  <button onclick="${s.id === 'physics' && mode === 'mock' ? 'openPhysicsMockPicker()' : `startQuiz('${s.id}', '${mode}')`}">${isMock ? `Launch Timed Mock (${formatTime(Math.round(QUESTION_BANK[s.id].length * s.secPerQ))})` : 'Start Study Session'}</button>
             </div>
           `).join('')}
         </div>
