@@ -139,9 +139,14 @@ const CSCA_PHYSICS_DEC_2026 = {
       topicZh: "自由落体图像",
       question: "Which of the following four graphs can describe an object in free fall?",
       questionZh: "下列四幅图像中能描述物体做自由落体运动的是（ ）。",
-      image: "images/dec26_q9.jpg",
-      options: ["A (F–t linear)", "B (x–t linear)", "C (a–t linear)", "D (v–t linear)"],
-      optionsZh: ["A (F-t 过原点直线)", "B (x-t 过原点直线)", "C (a-t 过原点直线)", "D (v-t 过原点直线)"],
+      options: ["A", "B", "C", "D"],
+      optionsZh: ["A", "B", "C", "D"],
+      optionImages: [
+        "images/dec26_q9_a.jpg",
+        "images/dec26_q9_b.jpg",
+        "images/dec26_q9_c.jpg",
+        "images/dec26_q9_d.jpg"
+      ],
       answer: 3,
       explanation: "In free fall, v = gt, so the v–t graph is a straight line through the origin. F and a are constant, and x = ½gt² is parabolic.",
       explanationZh: "自由落体运动中 v = gt，故 v-t 图像是过原点的倾斜直线。"
